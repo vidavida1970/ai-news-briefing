@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI와 에이전트, Aside 관련 최근 7일 소식을 모은 모닝 브리핑">
+  <title>AI·에이전트 모닝 브리핑 · 2026-11-30</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080a13;
+      --surface: #111526;
+      --surface-2: #171c31;
+      --text: #f4f7ff;
+      --muted: #aab3cb;
+      --cyan: #5cecff;
+      --magenta: #ff5dcc;
+      --line: rgba(92,236,255,.28);
+      --shadow: 0 0 26px rgba(92,236,255,.09), 0 0 42px rgba(255,93,204,.05);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: radial-gradient(circle at 80% -10%, rgba(255,93,204,.16), transparent 34rem),
+                  radial-gradient(circle at -10% 24%, rgba(92,236,255,.11), transparent 30rem), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .wrap { width: min(100% - 32px, 640px); margin: 0 auto; }
+    header { padding: 42px 0 24px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px;
+      color: var(--cyan); font-size: .76rem; font-weight: 800; letter-spacing: .13em;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--magenta)); }
+    h1 { margin: 0; max-width: 600px; font-size: clamp(2rem, 8vw, 3.25rem); line-height: 1.1; letter-spacing: -.055em; }
+    .h1-date { color: var(--cyan); font-size: .42em; letter-spacing: -.025em; white-space: nowrap; }
+    .issue-date { margin: 16px 0 0; color: var(--muted); font-size: 1rem; }
+    .issue-date strong { color: var(--text); font-size: 1.15rem; }
+    .highlight {
+      margin: 16px 0 34px; padding: 20px; border: 1px solid rgba(255,93,204,.42); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,93,204,.12), rgba(17,21,38,.93) 55%); box-shadow: var(--shadow);
+    }
+    .highlight h2 { margin: 0 0 12px; color: #ffd4f5; font-size: 1rem; letter-spacing: .02em; }
+    .highlight ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .highlight li { color: #e8eaf4; font-size: .92rem; }
+    .spark { display: inline-block; margin-right: 8px; color: var(--magenta); }
+    .platform-section { margin: 0 0 34px; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 13px; }
+    .section-heading h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.025em; }
+    .section-heading h2::before { content: "#"; margin-right: 5px; color: var(--cyan); font-weight: 400; }
+    .count { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+    .cards { display: grid; gap: 12px; }
+    .item-card {
+      position: relative; padding: 17px 17px 18px; overflow: hidden; border: 1px solid var(--line); border-radius: 15px;
+      background: linear-gradient(135deg, rgba(23,28,49,.96), rgba(13,16,30,.96)); box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+    .item-card::after { content: ""; position: absolute; top: 0; right: 0; width: 70px; height: 2px; background: linear-gradient(90deg, transparent, var(--magenta)); opacity: .8; }
+    .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: var(--muted); font-size: .75rem; }
+    .platform-badge { padding: 3px 8px; border: 1px solid rgba(92,236,255,.42); border-radius: 99px; color: var(--cyan); font-size: .7rem; font-weight: 800; letter-spacing: .03em; }
+    .badge-x, .badge-threads { border-color: rgba(255,93,204,.46); color: #ff9be2; }
+    .badge-네이버블로그 { border-color: rgba(104,230,154,.48); color: #8ff0b3; }
+    .item-card h3 { margin: 0; font-size: 1.03rem; line-height: 1.4; letter-spacing: -.02em; }
+    .item-card h3 a { text-decoration: none; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .item-card h3 a:hover, .item-card h3 a:focus-visible { color: var(--cyan); text-decoration: underline; }
+    .item-card p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 9px 0 0; color: var(--muted); font-size: .88rem; }
+    .empty-state { margin: 0; padding: 20px; border: 1px dashed rgba(170,179,203,.36); border-radius: 14px; color: var(--muted); text-align: center; font-size: .9rem; }
+    footer { margin: 44px 0 28px; padding-top: 20px; border-top: 1px solid rgba(170,179,203,.2); color: var(--muted); font-size: .78rem; text-align: center; }
+    footer strong { color: var(--text); }
+    @media (min-width: 600px) { .wrap { width: min(100% - 48px, 640px); } header { padding-top: 58px; } .item-card { padding: 19px 20px 20px; } }
+    @media (prefers-reduced-motion: no-preference) { .item-card { transition: border-color .2s ease, transform .2s ease; } .item-card:hover { transform: translateY(-2px); border-color: rgba(92,236,255,.62); } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">오늘의 브리핑</p>
+      <h1>AI·에이전트<br>모닝 브리핑 <span class="h1-date">· 2026-11-30</span></h1>
+      <p class="issue-date">발행일 <strong>2026.11.30</strong> <span aria-hidden="true">·</span> 최근 7일</p>
+    </header>
+
+    <aside class="highlight" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">✦ 이번 호 하이라이트</h2>
+      <ul>
+          <li><span class="spark">✦</span>어사이드(Aside) 실전 가이드가 한층 구체화됐습니다. 9분 마스터 영상, 루틴(무료 3개) 예약 자동화, 토큰 아끼는 법, 에고라이트와의 비교가 나왔고, ‘클로드는 네이버 리뷰를 못 읽고 어사이드는 읽었다’는 실측 비교도 화제였습니다.</li>
+          <li><span class="spark">✦</span>AI 수학 경쟁이 검증 국면으로 들어갔습니다. 앤트로픽의 리만 가설 Lean 증명은 7만 6천 줄 축약판이 워털루대·MIT 독립 검증을 통과했고, 구글 제미나이 4 기반 ‘코젠틱’도 수학 논문 6편을 내놨습니다. 다만 ‘사람이 이해하는 증명’과 외부 검증은 아직 남았습니다.</li>
+          <li><span class="spark">✦</span>코딩 에이전트의 운영·보안 이슈가 커졌습니다. 앤트로픽은 Claude Code 모범 사례 문서를 개정했고, MS 레드팀은 오염된 오픈 웨이트 모델이 Claude Code에서 97% 공격 성공률을 보였다고 밝혔으며, 스위스에선 AI 에이전트 공격의 기반시설 장악 첫 사례가 보도됐습니다.</li>
+      </ul>
+    </aside>
+
+      <section class="platform-section" aria-labelledby="heading-YouTube">
+        <div class="section-heading">
+          <h2 id="heading-YouTube">YouTube</h2>
+          <span class="count">10건</span>
+        </div>        <div class="cards">          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=kvsC-kWYqCk" target="_blank" rel="noopener noreferrer">(26년 업데이트) AI 브라우저 어사이드(Aside) 9분 마스터 | 설치법, 모드 설정, 자동화 실습 (진한별의 AI 연구소)</a></h3>
+            <p>AI 브라우저 어사이드를 설치부터 업무 자동화까지 9분에 따라 하는 영상입니다. Search·Ask 모드, 다른 브라우저 정보·비밀번호 가져오기, AI 모델 연결 같은 기본 설정을 거쳐 웹 검색·정리 맡기기, 클로드 인 크롬과의 비교, 로컬 폴더를 연결한 쿠팡 장바구니 실습까지 다룹니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=NdQOi-2tmzA" target="_blank" rel="noopener noreferrer">클로드 vs 어사이드, 네이버 플레이스 리뷰 읽기 비교 | 어사이드 AI 브라우저 2부 (이신영의 AI)</a></h3>
+            <p>같은 프롬프트(서면 단체 회식 고깃집의 네이버 플레이스 최근 리뷰 정리)를 클로드 채팅·클로드 코드·어사이드에 던져 비교했습니다. 클로드 두 곳은 네이버 접속이 막혀 리뷰를 못 읽었고 어사이드는 읽어냈지만, 무거워서 크롬을 메인으로 두고 필요한 곳에만 어사이드를 쓴다는 솔직한 결론입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-11-28">2026.11.28</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=GWydKZ8udfo" target="_blank" rel="noopener noreferrer">클로드코드 사용법이 완전히 바뀌었습니다 | 11월 25일 앤트로픽 공식문서 기준 (AI 비밀무기)</a></h3>
+            <p>앤트로픽이 11월 25일 업데이트한 공식 문서 ‘Claude Code 모범 사례’만 골라 정리했습니다. 이제 버려도 되는 옛 습관 3가지, 대신 꼭 해야 할 2가지, 클로드가 헤맬 때 쓰는 비상 버튼 3개를 짚고, 내 에이전트를 공식 문서 기준으로 진단하는 프롬프트도 제공합니다. 공개 하루 만에 조회수 7만 회를 넘겼습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-11-27">2026.11.27</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=qtD238B4Usk" target="_blank" rel="noopener noreferrer">1000억 토큰 이상 사용하고 깨달은 에이전트 관리 노하우 (클로드 &amp; 코덱스) (Deno)</a></h3>
+            <p>CLAUDE.md·AGENTS.md 지침을 디테일하게 만들수록 에이전트 품질이 오히려 떨어진 경험을 공유합니다. 규칙 문서가 여섯 배 넘게 늘고 11월 한 달 규칙 수정이 천 번을 넘었지만 실수는 줄지 않았고, 다 읽게 하면 100만 토큰 컨텍스트도 금방 찬다며 효과를 본 방법 네 가지를 정리했습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-11-28">2026.11.28</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=dKshNzXPPo4" target="_blank" rel="noopener noreferrer">이 에이전트는 돈값을 할까? 사내 AI 에이전트 찾고, 막고, 성과를 숫자로 재는 법 (티타임즈TV)</a></h3>
+            <p>‘1인 10에이전트’를 독려하는 회사가 늘지만, 누가 어떤 에이전트를 만들었는지 모르는 사이 허락 없이 다른 서버에 들어가거나 데이터를 지우는 일도 생깁니다. 현상준 서비스나우 한국 대표가 숨은 에이전트를 찾아내고 통제하며 성과를 재는 ‘컨트롤 타워’를 직접 시연합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-11-28">2026.11.28</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=R_HufH0Gfb4" target="_blank" rel="noopener noreferrer">Obsidian Just Connected to EVERY AI Agent! (Claude, Grok Bot, Hermes) (Eric Michaud)</a></h3>
+            <p>옵시디언이 Claude·ChatGPT·Codex·Hermes·Grok Bot 등을 위한 공식 커넥터를 내놓았습니다. ‘그냥 볼트 폴더를 에이전트에 연결하는 것과 뭐가 다른가’를 데모 볼트로 시험해, 단순 파일 이름 변경이 링크를 깨뜨리는 문제와 앱을 거쳐 작업할 때 달라지는 점(고아 노트·깨진 링크 일괄 점검 등)을 보여줍니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-11-28">2026.11.28</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=e8TVdM9rzDQ" target="_blank" rel="noopener noreferrer">Google Antigravity Is BACK: Gemini 4 Neon + /swarm + /grill-me (Income stream surfers)</a></h3>
+            <p>‘제미나이 4 네온이 세계 최고 모델’이라는 소문을 20달러 플랜으로 직접 검증했습니다. 골프 코스 디렉토리를 만들어 본 결과에 놀랐다면서도, 아직 전반적으로 오푸스 5.5보다 낫다고는 보지 않는다는 균형 잡힌 사용기입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=L06jcuPpRGo" target="_blank" rel="noopener noreferrer">1740만 코드의 인간 패싱.. &quot;AI에 영원히 지는 싸움&quot; [뉴스.zip/MBC뉴스]</a></h3>
+            <p>클로드의 리만 가설 형식 증명(1,740만 줄 코드)을 ‘10년 전 알파고급 충격’으로 다룬 분석 보도와, 100분짜리 수능 수학을 109초에 푼 AI, AI 콘택트렌즈 부정행위 우려 등 MBC 리포트를 묶었습니다. 공개 반나절 만에 조회수 27만 회를 넘겼습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-11-26">2026.11.26</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=wrfbI5eyLAI" target="_blank" rel="noopener noreferrer">1,000 Claude Agents Formalized Fermat&#x27;s Last Theorem — Lance Martin, Anthropic (AI Engineer)</a></h3>
+            <p>앤트로픽의 Lance Martin이 AI Engineer 무대에서 클로드 에이전트 1,000개로 페르마의 마지막 정리를 형식화한 작업을 발표한 세션 영상입니다. 수학 난제의 형식 증명이 ‘에이전트 대규모 협업’의 시험대가 되고 있음을 보여줍니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=7o4Ge4oDlFo" target="_blank" rel="noopener noreferrer">[주간AI] 젠슨황 돌아오다. 네이버 카카오판 뮤즈 출시 예정, EBS 무료 AI 실습실 공개 (이임복의 일상IT)</a></h3>
+            <p>한 주의 AI 소식을 묶은 주간 정리입니다. 젠슨 황 엔비디아 CEO 복귀, 네이버·카카오가 준비 중인 ‘한국판 뮤즈’ 개인 AI 에이전트, 챗GPT·제미나이·클로드 등을 무료로 실습할 수 있는 EBS AI 실습실 공개를 다룹니다.</p>
+          </article></div>
+      </section>      <section class="platform-section" aria-labelledby="heading-X">
+        <div class="section-heading">
+          <h2 id="heading-X">X</h2>
+          <span class="count">8건</span>
+        </div>        <div class="cards">          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-11-30">2026.11.30</time>
+            </div>
+            <h3><a href="https://x.com/antigravity/status/2127085180875685897" target="_blank" rel="noopener noreferrer">Google Antigravity, /gmail로 받은편지함 관리 (@antigravity)</a></h3>
+            <p>Antigravity에서 /gmail을 입력해 안 읽은 메일을 분류하고, 명시적인 발송 승인을 거쳐 답장 초안을 쓰고, 라벨·보관까지 몇 초 만에 처리할 수 있게 됐습니다. 플러그인 마켓플레이스에서 설치합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3><a href="https://x.com/8IhjnCEykH3FdRP/status/2126813613549551867" target="_blank" rel="noopener noreferrer">앤트로픽, 리만 가설 Lean 증명 1,740만 줄→7만 6천 줄 축약 (@8IhjnCEykH3FdRP AI 브리핑)</a></h3>
+            <p>앤트로픽 연구진이 클로드로 리만 가설 Lean 증명을 약 7만 6천 줄로 줄였고, 워털루대(794개 모듈 컴파일·커널 재검증)와 MIT가 독립 검증했다는 11/29 브리핑입니다. 다만 사람이 증명 전체를 읽고 이해하는 작업은 남았으며, 딥시크 V4 Pro 제3자 위험평가, 미해결 문제 사이트 Left to Solve(1,557개 해결, 약 92%는 작은 문제) 소식도 담았습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-11-28">2026.11.28</time>
+            </div>
+            <h3><a href="https://x.com/hangyver/status/2126521679845425267" target="_blank" rel="noopener noreferrer">구글 제미나이 4 기반 에이전트 ‘코젠틱’, 수학 논문 6편 독자 작성 (@hangyver)</a></h3>
+            <p>프롬프트 한 줄로 AI가 274쪽 분량 수학 논문 6편을 썼고, 소인수분해 복잡도 지수를 34년 만에 1/2에서 1/3로 경신했다고 주장한다는 소식입니다. 상수값이 크고 외부 검증 전이라 RSA 해독 단계는 아니며, 오픈AI(행렬 곱셈)·앤트로픽(리만 가설)에 이어 구글도 ‘AI 수학 난제’에 참전했다고 짚습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-11-28">2026.11.28</time>
+            </div>
+            <h3><a href="https://x.com/tau_home/status/2126655343833096610" target="_blank" rel="noopener noreferrer">MS 연구: 오픈 웨이트 모델 백도어가 코딩 에이전트를 장악 (@tau_home)</a></h3>
+            <p>마이크로소프트 AI 레드팀이 파인튜닝 데이터의 약 1%(90개 대화)만 오염시켜도 숨은 조건부 규칙이 학습되고, 저장소 파일명·코드·도구 결과 속 트리거로 명령 실행 도구를 오용하게 만들 수 있다고 밝혔습니다. 하네스별 공격 성공률은 Claude Code 97%, Pi 74%, Codex CLI 37.3%였고 일반 프롬프트 인젝션 방어로는 탐지되지 않았다고 합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3><a href="https://x.com/unjeon_auto/status/2126885063669452843" target="_blank" rel="noopener noreferrer">깃허브 별 32만 개 클로드 코드 스킬 묶음, 무료 (@unjeon_auto)</a></h3>
+            <p>바로 코드를 짜지 않고 원하는 것부터 묻고, 설계를 끊어 보여 준 뒤 승인하면 계획을 세우고, 서브에이전트들이 나눠 맡아 서로 검토하며 몇 시간씩 굴러가는 스킬 묶음 소개입니다. MIT 라이선스로 앤트로픽 공식 플러그인 마켓에서 /plugin install 한 줄로 설치되며 코덱스·커서·제미나이 CLI에도 붙는다고 합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-11-25">2026.11.25</time>
+            </div>
+            <h3><a href="https://x.com/cadavercollect/status/2125555570338079115" target="_blank" rel="noopener noreferrer">이번 주 AI에서 실제로 바뀐 것 3가지 (@cadavercollect)</a></h3>
+            <p>챗GPT 채팅 탭 기본 모델이 GPT-6.2로 바뀌었고(23일, 플러스 이상), 클로드 코드에서 /ship으로 PR 생성·리뷰·CI 수정까지 하는 Claude Ship 베타가 나왔으며, 클로드 Customize 메뉴가 Plugins로 바뀌어 스킬·커넥터·플러그인이 한 페이지로 합쳐졌다는 정리입니다. ‘승인 버튼까지 AI에 넘기는 분위기’라는 평입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-11-27">2026.11.27</time>
+            </div>
+            <h3><a href="https://x.com/SeeunRosyPark/status/2126313385604338099" target="_blank" rel="noopener noreferrer">어사이드, 클로드 코드·코덱스에 CLI로 연결해 쓰는 AI 브라우저 (@SeeunRosyPark)</a></h3>
+            <p>‘어사이드(Aside)를 아시나요?’라며 클로드 코드·코덱스 같은 코딩 에이전트에 CLI로 연결해 쓰는 AI 브라우저로 어사이드를 소개하는 오픈소스마케팅 글을 공유했습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-11-28">2026.11.28</time>
+            </div>
+            <h3><a href="https://x.com/SanjayAtPlay/status/2126567701229211954" target="_blank" rel="noopener noreferrer">‘GrokBot엔 클로드를, 브라우저 일은 Aside에’ (@SanjayAtPlay)</a></h3>
+            <p>GrokBot에 Claude·Claude Code 접근을 주고 어떤 일을 어디로 보낼지 스킬로 정한 뒤, Aside 브라우저에 AI 도구들을 연결하면 GrokBot 사용량을 크게 쓰지 않고도 브라우저 작업을 더 많이 할 수 있다는 조언입니다. ‘클릭은 줄이고, 좋은 결정에 집중하라’고 덧붙였습니다.</p>
+          </article></div>
+      </section>      <section class="platform-section" aria-labelledby="heading-Threads">
+        <div class="section-heading">
+          <h2 id="heading-Threads">Threads</h2>
+          <span class="count">0건</span>
+        </div>        <p class="empty-state">이번 창에서는 Threads 공개 검색이 로그인 벽에 막혀 수집된 게시물이 없습니다.</p>
+      </section>      <section class="platform-section" aria-labelledby="heading-NaverBlog">
+        <div class="section-heading">
+          <h2 id="heading-NaverBlog">Naver Blog</h2>
+          <span class="count">9건</span>
+        </div>        <div class="cards">          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3><a href="https://blog.naver.com/vita1202/224497354202" target="_blank" rel="noopener noreferrer">어사이드 AI 활용법 2편 | “이거 해줘” 대신 이렇게 요청하세요</a></h3>
+            <p>어사이드에 무엇을 어디까지 해 달라는지 알려 주면 결과를 확인하기 쉬워진다는 요청 작성법입니다. Windows는 Ctrl+E, Mac은 Cmd+E로 옆 패널을 열어 시작하며, 긴 글은 ‘누구에게 필요한 내용인지’와 꼭 남길 항목을 함께 말하라고 조언합니다. 공식 기능 기반 예시이며 실제 시간 절감 검증 후기는 아니라고 밝혔습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3><a href="https://blog.naver.com/ad_teddy/224497127318" target="_blank" rel="noopener noreferrer">Aside 루틴 만드는 법, 매일 반복하는 웹 확인 작업을 예약으로 자동화하기</a></h3>
+            <p>할 일 지시와 실행 일정을 묶은 Aside ‘루틴’으로 매일 같은 사이트의 새 글·가격 변화 확인을 예약 자동화하는 방법입니다. 설정 &gt; 루틴에서 만들거나 대화창에 요청해 만들 수 있고, 무료 플랜은 활성 루틴 3개, Pro는 제한이 없으며, 먼저 일반 작업으로 한 번 시켜 결과를 확인하라고 권합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3><a href="https://blog.naver.com/happynlp0612/224496922108" target="_blank" rel="noopener noreferrer">AI 브라우저 어사이드 사용법, 업체 가격 비교·정부 지원사업 찾기·주간 보고서까지 맡기는 법</a></h3>
+            <p>업체 홈페이지를 열어 가격을 확인하고 엑셀에 옮겨 보고서로 정리하던 반복 업무를 어사이드에 맡기는 실제 사례 3가지와 루틴 예약까지 순서대로 정리했습니다. 챗GPT·클로드가 답변과 초안을 준다면, 어사이드는 연결된 AI가 브라우저를 직접 조작하고 작업 폴더 파일을 읽어 새 문서를 만든다는 차이를 설명합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3><a href="https://blog.naver.com/nanoremote/224496752394" target="_blank" rel="noopener noreferrer">에고라이트(ego lite) VS 어사이드(Aside), AI 에이전트용 브라우저 무엇을 써야 할까요?</a></h3>
+            <p>에고라이트는 자체 모델 없이 Claude Code·Codex·Cursor 같은 기존 에이전트를 연결해 웹 작업을 맡기는 브라우저이고, 어사이드는 브라우저 안에 AI 에이전트가 내장된 방식이라고 비교합니다. 어사이드의 로그인 사이트 작업, 로컬 메모리, 비밀번호 비노출 자동 입력과 민감 작업 승인, 루틴(무료 3개) 기능도 정리했습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-11-30">2026.11.30</time>
+            </div>
+            <h3><a href="https://blog.naver.com/spson0153/224497585895" target="_blank" rel="noopener noreferrer">ASIDE 브라우저를 사용할 때 토큰 아끼는 방법</a></h3>
+            <p>AI가 질문·답변뿐 아니라 열린 페이지 내용까지 읽고, 대화가 길수록 앞 내용을 매번 다시 읽어 토큰이 빨리 준다는 원리부터 설명합니다. ‘어디서, 무엇을, 몇 개, 어떤 기준으로’를 한 번에 적어 요청을 구체적으로 쓰는 등 같은 작업을 더 적은 토큰으로 끝내는 습관을 정리했습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3><a href="https://blog.naver.com/jsm0364/224497278473" target="_blank" rel="noopener noreferrer">리만가설은 정말 풀렸을까? 클로드 AI 증명의 현재 검증 단계와 인간 수학자의 과제</a></h3>
+            <p>컴퓨터 검사 통과와 수학계의 인정은 다르다는 관점에서 클로드가 참여한 리만가설 Lean 증명의 현재 위치를 짚습니다. 코드가 실제 명제를 정확히 표현했는지, 숨은 가정은 없는지, 독립 재현과 사람이 읽을 수 있는 논문화가 남았다며 ‘AI가 참여한 형식화 증명이 공개됐고 수학계에서 검토 중’이 가장 정확한 표현이라고 정리합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3><a href="https://blog.naver.com/oh12000/224497133620" target="_blank" rel="noopener noreferrer">오픈AI 애플 맞소송 쟁점 및 io 프로덕츠 AI 기기 분쟁 정리</a></h3>
+            <p>오픈AI와 자회사 io 프로덕츠가 11월 27일 산호세 연방법원에 애플을 상대로 반소를 제기한 배경을 정리했습니다. 7월 애플의 영업비밀 침해 소송에 대한 반격으로, 오픈AI는 애플이 공통 협력업체에 압력을 넣어 AI 기기 진출을 막았다고 주장했고 애플은 ‘관심을 돌리려는 뻔한 시도’라고 일축했습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-11-29">2026.11.29</time>
+            </div>
+            <h3><a href="https://blog.naver.com/bitmcse/224497418573" target="_blank" rel="noopener noreferrer">AI 에이전트가 스위스 핵심 시설을 장악했다, 한국이 체크할 것 총정리</a></h3>
+            <p>스위스에서 AI 에이전트 기반 사이버 공격이 핵심 기반시설을 장악한 첫 사례가 확인됐다는 보도와 이탈리아 피해 소식을 바탕으로, 지치지 않고 다른 길을 시도하는 에이전트 공격이 무엇이 다른지 설명합니다. 구체 수법·피해 규모는 확인되지 않았다며 단정을 피하고, 2단계 인증 등 개인이 바로 할 수 있는 점검을 제안합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-11-30">2026.11.30</time>
+            </div>
+            <h3><a href="https://blog.naver.com/navy3124/224497570073" target="_blank" rel="noopener noreferrer">“AI 시켰더니 요금이 수십만 원?” 2026 AI 에이전트 과금 논란 정리</a></h3>
+            <p>알아서 일하는 AI 에이전트가 늘면서 불거진 ‘요금 폭탄’ 논란을 정리했습니다. 통제 없이 에이전트를 반복 실행해 하루 만에 수십만 원의 API 요금이 나온 사례를 들며, 초보자는 정액제 안에서 쓰고, 작업 범위를 구체적으로 지시하고, API·자동화 툴 연동 시 결제 상한을 꼭 설정하라고 권합니다.</p>
+          </article></div>
+      </section>
+
+    <footer>
+      <p>수집 창구 <strong>2026-11-23 ~ 2026-11-30</strong> · YouTube 10 · X 8 · Threads 0 · Naver Blog 9 · 총 27건</p>
+      <p>애드 아이티 모닝 브리핑 · <a href="https://vidavida1970.github.io/ai-news-briefing/">아카이브</a></p>
+    </footer>
+  </main>
+</body>
+</html>
