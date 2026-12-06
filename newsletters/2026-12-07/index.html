@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI와 에이전트, Aside 관련 최근 7일 소식을 모은 모닝 브리핑">
+  <title>AI·에이전트 모닝 브리핑 · 2026-12-07</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080a13;
+      --surface: #111526;
+      --surface-2: #171c31;
+      --text: #f4f7ff;
+      --muted: #aab3cb;
+      --cyan: #5cecff;
+      --magenta: #ff5dcc;
+      --line: rgba(92,236,255,.28);
+      --shadow: 0 0 26px rgba(92,236,255,.09), 0 0 42px rgba(255,93,204,.05);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: radial-gradient(circle at 80% -10%, rgba(255,93,204,.16), transparent 34rem),
+                  radial-gradient(circle at -10% 24%, rgba(92,236,255,.11), transparent 30rem), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .wrap { width: min(100% - 32px, 640px); margin: 0 auto; }
+    header { padding: 42px 0 24px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px;
+      color: var(--cyan); font-size: .76rem; font-weight: 800; letter-spacing: .13em;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--magenta)); }
+    h1 { margin: 0; max-width: 600px; font-size: clamp(2rem, 8vw, 3.25rem); line-height: 1.1; letter-spacing: -.055em; }
+    .h1-date { color: var(--cyan); font-size: .42em; letter-spacing: -.025em; white-space: nowrap; }
+    .issue-date { margin: 16px 0 0; color: var(--muted); font-size: 1rem; }
+    .issue-date strong { color: var(--text); font-size: 1.15rem; }
+    .highlight {
+      margin: 16px 0 34px; padding: 20px; border: 1px solid rgba(255,93,204,.42); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,93,204,.12), rgba(17,21,38,.93) 55%); box-shadow: var(--shadow);
+    }
+    .highlight h2 { margin: 0 0 12px; color: #ffd4f5; font-size: 1rem; letter-spacing: .02em; }
+    .highlight ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .highlight li { color: #e8eaf4; font-size: .92rem; }
+    .spark { display: inline-block; margin-right: 8px; color: var(--magenta); }
+    .platform-section { margin: 0 0 34px; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 13px; }
+    .section-heading h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.025em; }
+    .section-heading h2::before { content: "#"; margin-right: 5px; color: var(--cyan); font-weight: 400; }
+    .count { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+    .cards { display: grid; gap: 12px; }
+    .item-card {
+      position: relative; padding: 17px 17px 18px; overflow: hidden; border: 1px solid var(--line); border-radius: 15px;
+      background: linear-gradient(135deg, rgba(23,28,49,.96), rgba(13,16,30,.96)); box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+    .item-card::after { content: ""; position: absolute; top: 0; right: 0; width: 70px; height: 2px; background: linear-gradient(90deg, transparent, var(--magenta)); opacity: .8; }
+    .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: var(--muted); font-size: .75rem; }
+    .platform-badge { padding: 3px 8px; border: 1px solid rgba(92,236,255,.42); border-radius: 99px; color: var(--cyan); font-size: .7rem; font-weight: 800; letter-spacing: .03em; }
+    .badge-x, .badge-threads { border-color: rgba(255,93,204,.46); color: #ff9be2; }
+    .badge-네이버블로그 { border-color: rgba(104,230,154,.48); color: #8ff0b3; }
+    .item-card h3 { margin: 0; font-size: 1.03rem; line-height: 1.4; letter-spacing: -.02em; }
+    .item-card h3 a { text-decoration: none; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .item-card h3 a:hover, .item-card h3 a:focus-visible { color: var(--cyan); text-decoration: underline; }
+    .item-card p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 9px 0 0; color: var(--muted); font-size: .88rem; }
+    .empty-state { margin: 0; padding: 20px; border: 1px dashed rgba(170,179,203,.36); border-radius: 14px; color: var(--muted); text-align: center; font-size: .9rem; }
+    footer { margin: 44px 0 28px; padding-top: 20px; border-top: 1px solid rgba(170,179,203,.2); color: var(--muted); font-size: .78rem; text-align: center; }
+    footer strong { color: var(--text); }
+    @media (min-width: 600px) { .wrap { width: min(100% - 48px, 640px); } header { padding-top: 58px; } .item-card { padding: 19px 20px 20px; } }
+    @media (prefers-reduced-motion: no-preference) { .item-card { transition: border-color .2s ease, transform .2s ease; } .item-card:hover { transform: translateY(-2px); border-color: rgba(92,236,255,.62); } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">오늘의 브리핑</p>
+      <h1>AI·에이전트<br>모닝 브리핑 <span class="h1-date">· 2026-12-07</span></h1>
+      <p class="issue-date">발행일 <strong>2026.12.07</strong> <span aria-hidden="true">·</span> 최근 7일</p>
+    </header>
+
+    <aside class="highlight" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">✦ 이번 호 하이라이트</h2>
+      <ul>
+          <li><span class="spark">✦</span>어사이드(Aside) 2.0 실사용기 확산: 600만 달러 시드 투자와 함께 나온 2.0을 두고 ‘50일 674번 작업 후기’, ‘8배 빠르다더니 25분, 범위 한 줄로 5분 42초’ 같은 검증형 리뷰가 이어졌습니다. 코덱스·클로드 코드·헤르메스가 어사이드에 일을 넘기는 ‘AI가 AI를 부리는’ 조합(교무부장의 네이버폼 설문, 변호사의 양식 저장, 공모전 선별 루틴)이 주류 활용법으로 자리 잡는 모습입니다.</li>
+          <li><span class="spark">✦</span>오픈AI 매출 정체 쇼크: 11월 말 연환산 매출이 500억 달러로 두 달째 제자리라는 소식에 AI 관련주가 급락하고 코스피가 하루 5% 넘게 빠졌습니다. 월가는 수요 붕괴보다 경쟁 심화와 수익성 검증 국면으로 해석했고, 올트먼은 ‘닷에게 구독 해지·환불을 맡기면 구독료 이상 아낀다’며 닷의 실익을 강조했습니다.</li>
+          <li><span class="spark">✦</span>보안과 공공 AI: 앤트로픽·오픈AI가 미공개 모델로 암호 취약점을 찾아 정부에 보고하고 양자내성암호 전환을 2027년 상반기로 앞당겼습니다. 국내에선 12월 15일 출범하는 무료 국산 AI ‘모두의 AI’와 피클 접속 차단 중재 등 에이전트 정책 이슈가 이어졌습니다.</li>
+      </ul>
+    </aside>
+
+      <section class="platform-section" aria-labelledby="heading-YouTube">
+        <div class="section-heading">
+          <h2 id="heading-YouTube">YouTube</h2>
+          <span class="count">10건</span>
+        </div>        <div class="cards">          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=AJWIXqshFek" target="_blank" rel="noopener noreferrer">Aside 2.0 업데이트 정리, AI한테 50일 동안 674번 일 시켜 본 후기 (귀찮은 개발자)</a></h3>
+            <p>50일 중 47일 동안 Aside를 쓰며 쌓인 작업 기록 674개(그중 598개는 터미널의 Claude Code가 Aside에 넘긴 일)를 바탕으로 2.0에서 달라진 점을 정리합니다. 자동화 엔진 최대 8배·메모리 30% 절감, 에이전트 활동 보기, 하위 프로필, 대화 기록·메모리 동기화, 클라우드 Aside Agent(얼리 액세스)를 다루고 Claude·Codex의 컴퓨터 사용과 어떻게 다른지도 비교합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=dgcPN7_0F9U" target="_blank" rel="noopener noreferrer">Aside 2.0 나오자마자 써 봤어요 | 8배 빠르다더니 25분? 장단점 솔직 정리 (인사치트키)</a></h3>
+            <p>지난 영상과 같은 ‘채용공고 찾기’를 2.0에 다시 시켜 본 실험입니다. AI 마우스가 보이는 실시간 화면, 작업 중 말 걸기, 3분할 화면, 노트 폴더를 메모리로 연결하는 기능은 좋아졌지만 기본 동작이 꼼꼼해져 같은 요청이 25분 넘게 걸렸고, 요청문에 범위 한 줄을 더하자 5분 42초로 줄었다는 팁을 공유합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=xx2n8c37Jrk" target="_blank" rel="noopener noreferrer">17년차 블로거는 어사이드 AI 이렇게 씁니다 (홈판, 쇼핑커넥트, 크레딧 절약법) (아임플래너)</a></h3>
+            <p>블로그 홈판 글감 기획, 네이버 데이터랩 시장 조사, 쇼핑커넥트 상품 고르기와 구매자 리뷰 20개 분석까지 어사이드에 맡기는 과정을 PC 화면으로 보여 줍니다. 5일 만에 크레딧을 다 쓴 경험을 바탕으로 구독 중인 AI 연결, 태스크 모델 역할 배정, 작업 범위 지정 등 크레딧 아끼는 법 4가지를 정리했습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=zhCeQYpxlvM" target="_blank" rel="noopener noreferrer">클로드 코드에 어사이드 CLI 연결하는 법 | 어사이드 AI 브라우저 9부 (이신영의 AI)</a></h3>
+            <p>Aside CLI를 직접 설치할 필요 없이 클로드 코드에 ‘어사이드 CLI 연결해줘’라고 하면 된다는 설명입니다. CLI는 MCP와 달리 프로그램끼리 뒤에서 연결하는 방식이며 상위 폴더에 해 두면 모든 세션에서 쓸 수 있습니다. 기본 일은 클로드 코드와 크롬으로 하고, 네이버처럼 막히는 구간이나 로그인이 자꾸 풀리는 루틴만 어사이드로 넘기라고 권합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=64v62oF1vBY" target="_blank" rel="noopener noreferrer">Aside 사용법, 제대로 일 시키는 핵심 개념 3가지 | 홈택스 세금계산서 합계표 받기 (AICFOLab)</a></h3>
+            <p>재무팀·회계사를 위한 Aside 활용편입니다. 화면을 보고 일하는 브라우저 AI는 토큰을 많이 쓰므로 ‘말로 시키기 → 스킬로 저장 → 스크립트로 저장 → 화면 뒤 API’ 순으로 자동화를 고도화하라고 제안합니다. 앱·MCP·CLI 세 가지 사용법의 쓰임새를 구분하고, 매달 홈택스 매입처별 세금계산서 합계표를 받는 예시로 보여 줍니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=quVcVuLR42I" target="_blank" rel="noopener noreferrer">IT뉴스 - 디자이너 AI, 코인 급락 암호학 위기, Qwen4-35B-A3B, Gemini 4 Live, MiniMax M4 등 (조코딩)</a></h3>
+            <p>한 주 AI·IT 뉴스를 묶은 정리 라이브입니다. AI가 찾은 암호 체계 취약점 이슈와 코인 급락, 알리바바 오픈 모델 Qwen4-35B-A3B, 구글 Gemini 4 Live 오디오 모델, MiniMax M4, 디자이너용 AI 도구 등을 한 번에 훑어볼 수 있습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-05">2026.12.05</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=cJe7MudFvlQ" target="_blank" rel="noopener noreferrer">AI 성장세 둔화 우려에 시장 폭락‥급등락 반복하는 이유는? (MBC 뉴스데스크)</a></h3>
+            <p>오픈AI 매출 성장 둔화 소식과 엔비디아 약세가 미국 증시의 AI 관련주 하락을 이끈 배경을 짚은 리포트입니다. 투자자들이 이번 조정을 일시적 현상으로 볼지, AI 투자 회수 능력에 대한 본격적인 의문으로 볼지 갈리는 이유를 설명합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=pDjpq48mk_Q" target="_blank" rel="noopener noreferrer">&quot;외국 AI 안 빌린다&quot; 국산 AI 5천만 명에 무료 배포한 한국의 진짜 속셈 (경제를 알리자)</a></h3>
+            <p>12월 15일 출시 예정인 정부의 국산 AI ‘모두의 AI’를 다룹니다. 카카오톡·전화·문자·TV로 무료 제공되는 계획, UAE의 챗GPT 보급 사례와의 비교, 카카오·KT·SK텔레콤 3사 컨소시엄의 서비스 계획, 그리고 성능·운영비·오안내 책임 같은 숙제를 정리했습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-04">2026.12.04</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=ZrXrV3Uw_J4" target="_blank" rel="noopener noreferrer">클로드가 스타트업 1,000개를 죽였습니다 (Claude Apps 만들기부터 돈 버는 법까지) (잭피디)</a></h3>
+            <p>클로드로 만든 결과물을 내 컴퓨터에 앱으로 설치할 수 있게 된 ‘Claude Apps’ 업데이트를 직접 써 봅니다. 해외에서 ‘앤트로픽이 스타트업 1000개를 죽였다’는 말이 나온 이유, 아티팩트를 앱으로 설치하는 법, 컷 편집·쇼츠 제작 앱 사례와 수익화 아이디어까지 다룹니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-02">2026.12.02</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=W8s1iDqK9yc" target="_blank" rel="noopener noreferrer">클로드 2.0 진짜 미쳤다.. 완전히 달라진 AI 쓰는 방식! 핵심 기능 9가지 총정리 (에알남)</a></h3>
+            <p>대개편된 클로드 데스크톱 앱의 핵심 기능 9가지를 정리합니다. 하나로 합쳐진 Claude, 클라우드 작업·예약 작업, 문서·발표자료, Claude 디자인, Code 탭, 사이드 채팅, /goal, mods 모드까지 살펴보고 쓸 때 주의할 점 3가지도 짚습니다.</p>
+          </article></div>
+      </section>      <section class="platform-section" aria-labelledby="heading-X">
+        <div class="section-heading">
+          <h2 id="heading-X">X</h2>
+          <span class="count">8건</span>
+        </div>        <div class="cards">          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://x.com/ryuhyun_dev/status/2129372754910863426" target="_blank" rel="noopener noreferrer">Aside 2.0 올리면서 확인한 안전장치 — 로그인된 내 브라우저, AI한테 맡겨도 되나 (@ryuhyun_dev)</a></h3>
+            <p>Aside가 YC 등에서 600만 달러를 투자받으며 2.0을 낸 가운데, 회사가 밝힌 안전장치(결제·글 게시·메시지 전송은 사용자 승인 후 실행, 저장된 비밀번호는 AI 모델에 비공개, 동기화 데이터 암호화)를 정리했습니다. PC와 서버 두 대에 깔아 동기화를 항목별로 켜 본 경험을 바탕으로, 서버엔 브라우저 데이터와 스킬만 켜 두라고 권합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-05">2026.12.05</time>
+            </div>
+            <h3><a href="https://x.com/ivanxsi/status/2129185092400750680" target="_blank" rel="noopener noreferrer">AI 브라우저 Aside, 600만 달러 투자 유치 및 2.0 업데이트 핵심 정리 (@ivanxsi)</a></h3>
+            <p>Aside가 약 79억원 규모 시드 투자를 유치했고 YC와 Vercel CEO·Linear CTO·Cloudflare CTO 등이 참여했다는 소식입니다. 2.0의 RAM 30% 절감·기기 간 동기화·서브 프로필, 브라우저 에이전트 벤치마크 Odysseys 2 89% 달성, Max 요금제부터 얼리 액세스로 풀리는 능동형 에이전트 팀 ‘Aside Agents’ 계획을 요약했습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://x.com/wisdom5591/status/2129475617775374470" target="_blank" rel="noopener noreferrer">Aside + 헤르메스 AI 에이전트 도입기 (8편) — 다이소몰 장바구니는 담는데 결제는 거부 (@wisdom5591)</a></h3>
+            <p>작은 공방을 운영하는 사용자가 맥북 서버에 헤르메스를 올리고 Aside와 텔레그램을 연결해 쓰는 연재입니다. 다이소몰에 로그인해 둔 Aside에서 ‘검은 양말 5개 장바구니에 담아줘’라고 시키자 5분 뒤 완료 알림이 왔지만, 최종 결제는 끝까지 거부하더라는 실사용 경험을 전합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://x.com/Che0dan/status/2129466706087358642" target="_blank" rel="noopener noreferrer">클로드·지피티 매일 돌리면 C드라이브부터 확인하세요 — AI 로그·캐시 94GB (@Che0dan)</a></h3>
+            <p>한 일본 사용자의 PC에서 코덱스 대화 로그 40GB, 삭제한 프로젝트의 클로드 코드 로그 28GB, 코덱스가 만든 PNG 7GB 등 AI 도구 흔적만 94GB가 나왔다는 사례입니다. .codex·.claude·.gemini·.cache 같은 숨김 폴더는 윈도우 자동 정리가 못 건드리므로, 먼저 ‘삭제 없이 위치·용량만 조사해 줘’라고 에이전트에 시키라고 조언합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://x.com/nabdeuk_ai/status/2129534300941103459" target="_blank" rel="noopener noreferrer">앤트로픽 ‘상시 작동(Always-on) AI 에이전트’ 설계 문서, 직장인 눈높이 4줄 요약 (@nabdeuk_ai)</a></h3>
+            <p>앤트로픽이 공개한 상시 작동 에이전트 설계 글을 AI 비서 5개를 굴리는 경험에 비춰 풀었습니다. 봇은 24시간 돌리지 말고 타이머로 깨울 것, 전체 문서 대신 인덱스만 줄 것, 숫자는 한곳에만 기록할 것, 처음엔 확실한 것만 조용히 보고하게 할 것 — 네 가지 원칙입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://x.com/hkjoogo/status/2129362132307509674" target="_blank" rel="noopener noreferrer">한국 AI 에이전트 ‘피클’, 11월 신규 설치 55만 건으로 제미나이 추월 (@hkjoogo)</a></h3>
+            <p>피클이 11월 신규 설치 약 55만 건으로 제미나이(약 14만 건)를 앞섰지만, 네이버·쿠팡·무신사·코레일이 접속을 막으면서 과기정통부가 중재에 나섰다는 소식입니다. AI 비서가 플랫폼을 대신 돌아다니는 구조를 둘러싼 국내 갈등을 압축해 보여 줍니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-07">2026.12.07</time>
+            </div>
+            <h3><a href="https://x.com/sama/status/2129644484980085159" target="_blank" rel="noopener noreferrer">샘 올트먼 “Plus 구독자는 닷에게 돈 아낄 방법을 찾게 해 보라” (@sama)</a></h3>
+            <p>Plus까지 확대된 개인 에이전트 ‘닷(dots)’에게 안 쓰는 구독 해지, 환불 대상 찾기, 요금 협상 등을 맡기면 ChatGPT 구독료보다 더 많이 아낄 가능성이 높다는 올트먼의 글입니다. 오픈AI가 닷을 ‘돈이 되는 비서’로 포지셔닝하고 있음을 보여 줍니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-05">2026.12.05</time>
+            </div>
+            <h3><a href="https://x.com/GoogleAI/status/2128874428620505359" target="_blank" rel="noopener noreferrer">구글 AI 이번 주 정리: CellGemma·MedGemma 2·Gemini 4 Live·검색 속 Gemini 4 Neon (@GoogleAI)</a></h3>
+            <p>구글이 한 주 발표를 묶었습니다. 약물에 대한 세포 반응을 예측하는 오픈 모델 CellGemma와 의료용 MedGemma 2(모두 Gemma 4 기반), 더 빠르고 자연스러운 다국어 대화를 지원하는 네이티브 오디오 모델 Gemini 4 Live·Live Translate, 그리고 AI Pro·Ultra 구독자 대상 검색 속 Gemini 4 Neon 글로벌 배포입니다.</p>
+          </article></div>
+      </section>      <section class="platform-section" aria-labelledby="heading-Threads">
+        <div class="section-heading">
+          <h2 id="heading-Threads">Threads</h2>
+          <span class="count">0건</span>
+        </div>        <p class="empty-state">이번 창에서는 Threads 공개 검색이 로그인 벽에 막혀 수집된 게시물이 없습니다.</p>
+      </section>      <section class="platform-section" aria-labelledby="heading-NaverBlog">
+        <div class="section-heading">
+          <h2 id="heading-NaverBlog">Naver Blog</h2>
+          <span class="count">9건</span>
+        </div>        <div class="cards">          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://blog.naver.com/seojisub/224506182753" target="_blank" rel="noopener noreferrer">[어사이드 5탄] 한글 파일이 안 읽혀서, 코덱스에게 어사이드를 맡겼습니다</a></h3>
+            <p>교무부장의 AI 업무 실험 5탄입니다. 내년도 학교교육과정 설문을 네이버폼으로 만들어 달라는 부탁에, 직접 어사이드를 쓰지 않고 코덱스가 어사이드에 명령을 넘기게 했습니다. 코덱스가 복수 선택·필수 응답·응답 기간을 먼저 물어본 뒤 10분 43초 만에 학생·교직원·학부모용 설문 3개와 QR 코드가 만들어졌습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://blog.naver.com/event_code/224499262160" target="_blank" rel="noopener noreferrer">AI 공모전 찾기, 어사이드한테 매일 아침 시켰더니 403건 중 12건만 골라 왔어요</a></h3>
+            <p>어사이드 루틴으로 매일 08:30 공모전 목록을 읽고, 마감 7일 미만·일부 분야를 자동 제외한 뒤 AI가 기준 5가지(AI 허용·개인 참가·마감 7일 이상·참가비 없음·온라인 제출)로 골라 디스코드 포럼에 올리게 했습니다. 다섯 번 실행에서 처음 본 공고 403건 중 12건(약 3%)만 남았고, 첫날 이후엔 하루 0~1건이었다는 기록입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://blog.naver.com/ams_it/224505845267" target="_blank" rel="noopener noreferrer">안변의 어사이드 활용법 | 텔레그램 한 줄로 사무실 PC에 상속포기 양식 받아 두기</a></h3>
+            <p>변호사가 외근 중 텔레그램으로 ‘상속포기 신고서 최신 양식을 찾아 사무실 PC에 저장하고 공식 링크도 알려줘’라고 시킨 사례입니다. 어사이드는 전자소송포털에서 공식 HWP·PDF를 내려받았고, ‘찾았다’가 아니라 파일과 출처를 모두 확인할 수 있어야 완료라는 기준, 개인정보 없는 일부터 맡기라는 주의점을 정리했습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://blog.naver.com/rascalhoon/224505659768" target="_blank" rel="noopener noreferrer">어사이드 Aside 업데이트 활용 방법 (feat. 그록봇, 이고라이트)</a></h3>
+            <p>AI 기업 교육 강사가 12월 5일 뜬 업데이트 안내 4장을 바탕으로 서브프로필(계정별 프로필 분리), 기기 간 암호화 동기화, Max부터 풀리는 Aside 에이전트, 주간 사용 한도·리셋권 변화를 설명합니다. 실제 책상에서 Aside·그록봇·이고라이트를 함께 돌리는 조합과 역할 분담도 소개합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://blog.naver.com/imdg1108/224506423621" target="_blank" rel="noopener noreferrer">오르카 AI 어사이드 피클, 개발자 3종 세트가 뜨는 이유</a></h3>
+            <p>코딩 AI 여럿을 지휘하는 오르카, AI가 일하는 브라우저 어사이드, 생활 잡일을 맡는 피클을 한 표로 비교합니다. 어사이드는 6월 공개 뒤 사용자 25만 명·11월 연 환산 매출 400만 달러를 발표했고, 피클은 월 사용자가 10월 3만4000명에서 11월 57만7000명으로 늘었다며 ‘코드 → 웹 → 생활’로 넓어지는 에이전트 흐름을 짚습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-06">2026.12.06</time>
+            </div>
+            <h3><a href="https://blog.naver.com/hj4433/224506537944" target="_blank" rel="noopener noreferrer">오픈AI 매출이 두 달째 멈췄다… AI 주식이 한꺼번에 흔들린 이유, 월가 8명의 해석</a></h3>
+            <p>11월 말 오픈AI 연환산 매출이 500억 달러로 두 달 전과 거의 같아 4분기 전망치를 밑돌았다는 소식이 AI 관련주 급락을 부른 배경을 정리했습니다. AI 수요 붕괴보다는 오픈AI의 성장 정체·경쟁 심화와 수익성 검증 국면이라는 월가 해석, 반도체 업종은 실제 주문 취소·설비투자 축소 여부를 봐야 한다는 시각을 전합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-07">2026.12.07</time>
+            </div>
+            <h3><a href="https://blog.naver.com/changee72/224506691088" target="_blank" rel="noopener noreferrer">앤트로픽·오픈AI, 양자내성암호 전환 내년 상반기로 앞당긴다</a></h3>
+            <p>앤트로픽과 오픈AI가 5일 공동성명에서 미공개 모델을 시험하다 일부 암호 기술의 취약점을 발견해 미국 정부에 보고했다고 밝히고, 자체 시스템의 양자내성암호(PQC) 전환을 2027년 상반기까지 마치기로 했다는 경제 브리핑입니다. NIST 표준 PQC는 영향을 받지 않고 일반 이용자에게 당장 위협은 아니라는 설명도 담았습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-07">2026.12.07</time>
+            </div>
+            <h3><a href="https://blog.naver.com/k343435/224506239358" target="_blank" rel="noopener noreferrer">모두의 AI 출범과 실전 활용 가이드: 대화형 예매·에이전트 기능부터 쟁점까지 2편</a></h3>
+            <p>12월 15일 출범하는 정부의 대국민 무료 AI ‘모두의 AI’를 정리한 2편입니다. 답변을 넘어 예약·조회·신청으로 이어지는 에이전트 연동, 코레일과 추진 중인 대화형 열차 승차권 예매, 이용 독려 방안과 정책·재정 쟁점, 이용자가 챙길 체크포인트를 다룹니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-07">2026.12.07</time>
+            </div>
+            <h3><a href="https://blog.naver.com/md_it/224506608259" target="_blank" rel="noopener noreferrer">AI 에이전트 ‘클로드 매니지드’, 베드록 프리뷰 핵심 정리</a></h3>
+            <p>앤트로픽의 관리형 에이전트 서비스 Claude Managed Agents가 12월 1일 Amazon Bedrock에 베타로 열려, 서울 포함 14개 리전에서 프리뷰 기간 관리 수수료 없이 쓸 수 있게 됐다는 소식입니다. 다만 ‘무료’는 아니고 빠진 기능도 있다며 개념·종류·비용 구조·도입 전 확인할 점 네 가지를 정리했습니다.</p>
+          </article></div>
+      </section>
+
+    <footer>
+      <p>수집 창구 <strong>2026-11-30 ~ 2026-12-07</strong> · YouTube 10 · X 8 · Threads 0 · Naver Blog 9 · 총 27건</p>
+      <p>애드 아이티 모닝 브리핑 · <a href="https://vidavida1970.github.io/ai-news-briefing/">아카이브</a></p>
+    </footer>
+  </main>
+</body>
+</html>
