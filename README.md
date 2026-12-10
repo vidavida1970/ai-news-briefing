@@ -4,6 +4,7 @@
 
 ## Latest
 
+- **[2026-12-11](./newsletters/2026-12-11/)** — YouTube 10 · X 10 · Threads 0 · Naver Blog 10
 - **[2026-12-10](./newsletters/2026-12-10/)** — YouTube 10 · X 10 · Threads 0 · Naver Blog 10
 - **[2026-12-09](./newsletters/2026-12-09/)** — YouTube 10 · X 8 · Threads 0 · Naver Blog 9
 - **[2026-12-08](./newsletters/2026-12-08/)** — YouTube 10 · X 8 · Threads 0 · Naver Blog 9
