@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI와 에이전트, Aside 관련 최근 7일 소식을 모은 모닝 브리핑">
+  <title>AI·에이전트 모닝 브리핑 · 2026-12-15</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080a13;
+      --surface: #111526;
+      --surface-2: #171c31;
+      --text: #f4f7ff;
+      --muted: #aab3cb;
+      --cyan: #5cecff;
+      --magenta: #ff5dcc;
+      --line: rgba(92,236,255,.28);
+      --shadow: 0 0 26px rgba(92,236,255,.09), 0 0 42px rgba(255,93,204,.05);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: radial-gradient(circle at 80% -10%, rgba(255,93,204,.16), transparent 34rem),
+                  radial-gradient(circle at -10% 24%, rgba(92,236,255,.11), transparent 30rem), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .wrap { width: min(100% - 32px, 640px); margin: 0 auto; }
+    header { padding: 42px 0 24px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px;
+      color: var(--cyan); font-size: .76rem; font-weight: 800; letter-spacing: .13em;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--magenta)); }
+    h1 { margin: 0; max-width: 600px; font-size: clamp(2rem, 8vw, 3.25rem); line-height: 1.1; letter-spacing: -.055em; }
+    .h1-date { color: var(--cyan); font-size: .42em; letter-spacing: -.025em; white-space: nowrap; }
+    .issue-date { margin: 16px 0 0; color: var(--muted); font-size: 1rem; }
+    .issue-date strong { color: var(--text); font-size: 1.15rem; }
+    .highlight {
+      margin: 16px 0 34px; padding: 20px; border: 1px solid rgba(255,93,204,.42); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,93,204,.12), rgba(17,21,38,.93) 55%); box-shadow: var(--shadow);
+    }
+    .highlight h2 { margin: 0 0 12px; color: #ffd4f5; font-size: 1rem; letter-spacing: .02em; }
+    .highlight ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .highlight li { color: #e8eaf4; font-size: .92rem; }
+    .spark { display: inline-block; margin-right: 8px; color: var(--magenta); }
+    .platform-section { margin: 0 0 34px; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 13px; }
+    .section-heading h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.025em; }
+    .section-heading h2::before { content: "#"; margin-right: 5px; color: var(--cyan); font-weight: 400; }
+    .count { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+    .cards { display: grid; gap: 12px; }
+    .item-card {
+      position: relative; padding: 17px 17px 18px; overflow: hidden; border: 1px solid var(--line); border-radius: 15px;
+      background: linear-gradient(135deg, rgba(23,28,49,.96), rgba(13,16,30,.96)); box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+    .item-card::after { content: ""; position: absolute; top: 0; right: 0; width: 70px; height: 2px; background: linear-gradient(90deg, transparent, var(--magenta)); opacity: .8; }
+    .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: var(--muted); font-size: .75rem; }
+    .platform-badge { padding: 3px 8px; border: 1px solid rgba(92,236,255,.42); border-radius: 99px; color: var(--cyan); font-size: .7rem; font-weight: 800; letter-spacing: .03em; }
+    .badge-x, .badge-threads { border-color: rgba(255,93,204,.46); color: #ff9be2; }
+    .badge-네이버블로그 { border-color: rgba(104,230,154,.48); color: #8ff0b3; }
+    .item-card h3 { margin: 0; font-size: 1.03rem; line-height: 1.4; letter-spacing: -.02em; }
+    .item-card h3 a { text-decoration: none; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .item-card h3 a:hover, .item-card h3 a:focus-visible { color: var(--cyan); text-decoration: underline; }
+    .item-card p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 9px 0 0; color: var(--muted); font-size: .88rem; }
+    .empty-state { margin: 0; padding: 20px; border: 1px dashed rgba(170,179,203,.36); border-radius: 14px; color: var(--muted); text-align: center; font-size: .9rem; }
+    footer { margin: 44px 0 28px; padding-top: 20px; border-top: 1px solid rgba(170,179,203,.2); color: var(--muted); font-size: .78rem; text-align: center; }
+    footer strong { color: var(--text); }
+    @media (min-width: 600px) { .wrap { width: min(100% - 48px, 640px); } header { padding-top: 58px; } .item-card { padding: 19px 20px 20px; } }
+    @media (prefers-reduced-motion: no-preference) { .item-card { transition: border-color .2s ease, transform .2s ease; } .item-card:hover { transform: translateY(-2px); border-color: rgba(92,236,255,.62); } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">오늘의 브리핑</p>
+      <h1>AI·에이전트<br>모닝 브리핑 <span class="h1-date">· 2026-12-15</span></h1>
+      <p class="issue-date">발행일 <strong>2026.12.15</strong> <span aria-hidden="true">·</span> 최근 7일</p>
+    </header>
+
+    <aside class="highlight" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">✦ 이번 호 하이라이트</h2>
+      <ul>
+          <li><span class="spark">✦</span>어사이드(Aside) 활용 확산: YouTube에서 클로드 코드로 Aside를 부려 부동산 매물 66건을 엑셀로 받는 시연과 30만 크리에이터의 자동화 시스템 공개, 네이버에서 크레딧 10분 소진 후기·엑셀 정리·ego(lite) 비교·루틴 조건 분석이 이어지고, X에서는 Aside 기본 모델을 GPT-6.3 Astra로 바꾼 사례와 refreshToken 보안 우려가 나옴.</li>
+          <li><span class="spark">✦</span>Gemini 에이전트 한국 무료 출시: YouTube에 ‘에이전트’ 탭 실사용 검증이 올라오고, X에서는 월 20~30달러 Dots·Claude Duet·Grok Bot과 대비되는 무료 전략이 주목받으며, 국내에서는 ‘모두의 AI’·KT 에이전트 서비스 등 AI 비서 경쟁이 본격화됨.</li>
+          <li><span class="spark">✦</span>GPT-6.3 Astra vs Gemini 4 Neon·Claude 코딩 에이전트 경쟁: Artificial Analysis 코딩 에이전트 지수 1위는 Antigravity CLI+Gemini 4 Neon(59), Arena WebDev 1위는 GPT-6.3 Astra이며, Gemini 4 Krypton·차기 Opus 소문과 7일간 21개 모델 출시 정리가 화제.</li>
+      </ul>
+    </aside>
+
+      <section class="platform-section" aria-labelledby="heading-YouTube">
+        <div class="section-heading">
+          <h2 id="heading-YouTube">YouTube</h2>
+          <span class="count">10건</span>
+        </div>        <div class="cards">          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=7_1Lo-Df_gE" target="_blank" rel="noopener noreferrer">“최초 공개” 30만 AI 크리에이터의 자동화 시스템 활용법 (클로드코드, 어사이드, 슬랙, 에이전트) (신영선의 AI탐구)</a></h3>
+            <p>클로드 코드·어사이드·슬랙·에이전트를 엮어 30만 구독 크리에이터가 실제로 돌리는 업무 자동화 시스템을 처음 공개하는 영상입니다. (게시일은 YouTube 상대 표기 기준, 요약은 제목·검색 노출 정보 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=m2jHZ3cxCb8" target="_blank" rel="noopener noreferrer">클로드 코드로 어사이드 부렸더니 네이버 부동산 매물 66건이 엑셀로 왔어요 (오토 이완성)</a></h3>
+            <p>Claude Code가 Aside를 조작해 네이버 부동산 매물 66건을 수집하고 엑셀로 정리해 주는 과정을 보여주는 실습 영상입니다. (게시일은 YouTube 상대 표기 기준, 요약은 제목·검색 노출 정보 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-12">2026.12.12</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=NMgWmItyg3o" target="_blank" rel="noopener noreferrer">숏폼 자동화, 스레드에서 터진 방법 AI 브라우저로 그대로 해 봤더니 (디가이드의 AI실험실)</a></h3>
+            <p>스레드에서 반응이 컸던 숏폼 자동화 방식을 AI 브라우저로 그대로 따라 해 본 실험 영상입니다. (게시일은 YouTube 상대 표기 기준, 요약은 제목·검색 노출 정보 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-10">2026.12.10</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=tOkG2cYF1QM" target="_blank" rel="noopener noreferrer">직원 없이 AI로 쇼핑몰을 운영하는 40대 사장의 하루 (Claude + Aside) (아직 성장 중)</a></h3>
+            <p>Claude와 Aside를 조합해 직원 없이 쇼핑몰을 운영하는 1인 사장의 하루 업무 흐름을 소개합니다. (게시일은 YouTube 상대 표기 기준, 요약은 제목·검색 노출 정보 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-15">2026.12.15</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=K4iMhJOaufc" target="_blank" rel="noopener noreferrer">Gemini 에이전트 한국 무료 출시, ‘에이전트’ 탭 하나로 아침 브리핑·여러 일 맡기기 (브릿지AI에듀)</a></h3>
+            <p>한국에 무료로 열린 Gemini 에이전트 탭으로 아침 브리핑 등 여러 일을 맡겨 보고, 전화·결제가 빠진 한계까지 같은 문장으로 직접 시험한 결과를 정리합니다. (게시일은 YouTube 상대 표기 기준, 요약은 제목·검색 노출 정보 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=7CqvEdIVkpg" target="_blank" rel="noopener noreferrer">한국판 AI 비서 ‘모두의 AI’ 공개…AI 에이전트 서비스 각축전 본격화 (MBN News)</a></h3>
+            <p>국내에서 공개된 AI 비서 ‘모두의 AI’를 소개하며 국내외 AI 에이전트 서비스 경쟁이 본격화됐다고 전하는 MBN 뉴스7 리포트입니다. (게시일은 YouTube 상대 표기 기준, 요약은 제목·검색 노출 정보 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=N0wdXN4qe70" target="_blank" rel="noopener noreferrer">“지금 빨리 적으세요!” KT가 야심차게 준비한 AI 에이전트 서비스는? (엠키타카 MKTK)</a></h3>
+            <p>KT가 준비 중인 AI 에이전트 서비스의 내용과 의미를 짚어 보는 해설 영상입니다. (게시일은 YouTube 상대 표기 기준, 요약은 제목·검색 노출 정보 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=5wl9tXOD3vE" target="_blank" rel="noopener noreferrer">클로드 코드 사흘 동안 278군데 바뀌었는데, 이 12개만 보면 돼요 (클로드 커뮤니티)</a></h3>
+            <p>사흘간 Claude Code에서 바뀐 278곳 중 꼭 알아둘 12가지만 추려 정리한 업데이트 요약입니다. (게시일은 YouTube 상대 표기 기준, 요약은 제목·검색 노출 정보 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=fpUuCtIBUW0" target="_blank" rel="noopener noreferrer">Gemini 4 Krypton Will Be HUGE! GPT-6.5 Astra LEAKED?! Claude Opus Next &amp; DeepSeek V5! AI NEWS (WorldofAI)</a></h3>
+            <p>Gemini 4 Krypton, GPT-6.5 Astra 유출설, 차기 Claude Opus, DeepSeek V5 소식을 묶어 전하는 AI 뉴스 영상입니다. (게시일은 YouTube 상대 표기 기준, 요약은 제목·검색 노출 정보 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=AoEcrXB4KME" target="_blank" rel="noopener noreferrer">AI News: Claude Duet, ChatGPT Dotmail, Gemini Minis + Canva Cora (Tool Finder)</a></h3>
+            <p>Claude Duet, ChatGPT Dotmail, Gemini minis, Canva Cora 등 이번 주 에이전트·도구 소식을 요약한 영상입니다. (게시일은 YouTube 상대 표기 기준, 요약은 제목·검색 노출 정보 기반)</p>
+          </article></div>
+      </section>      <section class="platform-section" aria-labelledby="heading-X">
+        <div class="section-heading">
+          <h2 id="heading-X">X</h2>
+          <span class="count">8건</span>
+        </div>        <div class="cards">          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://x.com/jordnonx/status/2132489516103750062" target="_blank" rel="noopener noreferrer">@jordnonx: Aside Browser는 X에 글·답글도 되는데 ChatGPT Dots는 안 됨</a></h3>
+            <p>Aside Browser는 대신 X에 게시하고 답글도 달아 주는데, 유료 ChatGPT Dots는 그렇게 못 한다며 OpenAI에 불만을 표한 게시물입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-13">2026.12.13</time>
+            </div>
+            <h3><a href="https://x.com/azu_re/status/2132032003927416900" target="_blank" rel="noopener noreferrer">@azu_re: Aside Browser 기능은 좋지만 OpenAI refreshToken 평문 저장이 불안</a></h3>
+            <p>Aside Browser가 연결한 OpenAI refreshToken을 credentials.json에 그대로 두는 점이 보안상 불안하다는 일본어 사용자 의견입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-12">2026.12.12</time>
+            </div>
+            <h3><a href="https://x.com/jwang815/status/2131674019393135068" target="_blank" rel="noopener noreferrer">@jwang815: Aside 기본·경량 모델을 GPT-6.3 Astra로 전환</a></h3>
+            <p>Aside 브라우저의 기본 모델과 경량 모델을 GPT-6.3 Astra로 바꿔 쓰고 있다는 사용 사례입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-12">2026.12.12</time>
+            </div>
+            <h3><a href="https://x.com/hariharax/status/2131766638081180047" target="_blank" rel="noopener noreferrer">@hariharax: Aside로 Chrome 데이터 가져와 한 번에 자동화</a></h3>
+            <p>Aside 브라우저에서 Chrome 데이터를 가져와 한 번의 실행으로 자동화하고, Monid 소셜 API로 트렌드를 조사하는 조합을 추천합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-13">2026.12.13</time>
+            </div>
+            <h3><a href="https://x.com/0xGently/status/2132122724923240527" target="_blank" rel="noopener noreferrer">@0xGently: 최근 7일간 21개 모델 출시 정리</a></h3>
+            <p>GPT-6.3 Astra(영상·오디오 입력), Nano Banana 3 등 지난 7일간 쏟아진 21개 모델 릴리스를 회사별로 정리한 스레드입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://x.com/ambassador_grim/status/2132490799283908612" target="_blank" rel="noopener noreferrer">@ambassador_grim: 코딩 에이전트 지수 1위는 Antigravity CLI + Gemini 4 Neon</a></h3>
+            <p>Artificial Analysis 코딩 에이전트 지수에서 Antigravity CLI+Gemini 4 Neon 59점, Claude Code+Fable 5.2 58점, Codex+GPT-6.3 Astra 55점(7위에서 5위)이며 Arena WebDev는 GPT-6.3 Astra가 선두라는 요약입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://x.com/Harshit_io777/status/2132528657717666301" target="_blank" rel="noopener noreferrer">@Harshit_io777: Google, 무료 Gemini 에이전트로 에이전트 전쟁 참전</a></h3>
+            <p>Google이 무료 Gemini 에이전트를 내놓아 월 20달러 요금의 Dots·Claude Duet, 월 30달러 Grok Bot과 대비된다고 평가한 게시물입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://x.com/CodeByNZ/status/2132407279991349488" target="_blank" rel="noopener noreferrer">@CodeByNZ: 지난주 AI 타임라인 — Gemini 에이전트 글로벌, Claude Duet 정식, GPT-6.3 Astra</a></h3>
+            <p>12/8 Nano Banana 3, 12/9 Gemini 에이전트 글로벌 확대(Claude 모델 지원), 12/10 Claude Duet 정식·Anthropic 차기 프리트레이닝 1월 연기, 12/11 GPT-6.3 Astra로 이어진 한 주를 정리했습니다.</p>
+          </article></div>
+      </section>      <section class="platform-section" aria-labelledby="heading-Threads">
+        <div class="section-heading">
+          <h2 id="heading-Threads">Threads</h2>
+          <span class="count">0건</span>
+        </div>        <p class="empty-state">이번 창에서는 Threads 공개 검색이 로그인 벽에 막혀 수집된 게시물이 없습니다.</p>
+      </section>      <section class="platform-section" aria-labelledby="heading-NaverBlog">
+        <div class="section-heading">
+          <h2 id="heading-NaverBlog">Naver Blog</h2>
+          <span class="count">9건</span>
+        </div>        <div class="cards">          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-15">2026.12.15</time>
+            </div>
+            <h3><a href="https://blog.naver.com/iandhcorp/224516461240" target="_blank" rel="noopener noreferrer">[AI 비서 전성시대 ②] 회사 업무 편 — AI 비서로 연봉값 하는 법 (iandhcorp)</a></h3>
+            <p>ChatGPT Dots와 어사이드로 발표 자료·보고서 초안을, 클로드 듀엣으로 이메일·일정 선제 대응을 맡기는 등 직장 업무 활용 팁을 정리했습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-15">2026.12.15</time>
+            </div>
+            <h3><a href="https://blog.naver.com/peachee1/224516398010" target="_blank" rel="noopener noreferrer">박덕훈 강사 사이트 자동화 / 마케팅 자동화 6주차 오프라인 후기 (peachee1)</a></h3>
+            <p>어사이드+클로드 연결, 자동화 마케팅, 사이트 제작, 광고 연결까지 이어지는 6주차 오프라인 강의 후기입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://blog.naver.com/son_2353/224516265305" target="_blank" rel="noopener noreferrer">피클·뮤즈·어사이드 ‘자동화 AI’ 비교, ‘이것’까지 해주는거 나만 몰랐어? (son_2353)</a></h3>
+            <p>식당 예약 전화 대행 등 시간·돈을 아끼는 관점에서 피클·메타 뮤즈·어사이드가 맡는 일의 차이를 비교합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://blog.naver.com/droitgroup/224516106837" target="_blank" rel="noopener noreferrer">Aside AI(어사이드) 사용법｜AI 브라우저로 웹 자료를 엑셀에 정리하는 3가지 방법 (droitgroup)</a></h3>
+            <p>기관 공고 등 웹 자료를 Aside로 수집해 엑셀로 정리하는 3가지 방법과 복사해 쓸 프롬프트를 소개합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://blog.naver.com/gptlabs/224487671450" target="_blank" rel="noopener noreferrer">Aside 브라우저 크레딧, 10분 만에 다 쓴 후기 (gptlabs)</a></h3>
+            <p>1,800크레딧을 10분 만에 소진한 경험과 구독 연결·Free 플랜 활용법, 한국 사이트 5곳 실측 결과를 공유합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://blog.naver.com/kimnana729/224514972608" target="_blank" rel="noopener noreferrer">어사이드 + 클로드 코드로 17초 숙소 릴스 만들어본 찐후기 (kimnana729)</a></h3>
+            <p>Aside로 사진·참고 영상을 모으고 Claude Code로 17초 숙소 홍보 릴스를 약 2시간에 완성한 과정과 크레딧 사용량을 공개합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://blog.naver.com/bizinfo_note/224513993117" target="_blank" rel="noopener noreferrer">어사이드(Aside) VS 에고라이트(ego(lite)), 어떤 AI 브라우저가 나에게 맞을까? (bizinfo_note)</a></h3>
+            <p>비서 내장형 Aside와 에이전트 연결형 ego(lite)의 핵심 차이, 요금·연동 구조, 첫걸음을 비교합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-12">2026.12.12</time>
+            </div>
+            <h3><a href="https://blog.naver.com/joohey1/224512718477" target="_blank" rel="noopener noreferrer">어사이드 루틴으로 아침 점검 예약하기, PC를 꺼도 될까 (joohey1)</a></h3>
+            <p>Aside 루틴은 ‘이 컴퓨터’에서 실행되므로 PC가 켜져 있어야 한다는 점과 12월 10일 변경 이력을 공식 문서 기준으로 정리합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-12">2026.12.12</time>
+            </div>
+            <h3><a href="https://blog.naver.com/gol100e/224513540369" target="_blank" rel="noopener noreferrer">150개국 동시 출시, 클로드 듀엣 요금제와 피클·어사이드 비교 (gol100e)</a></h3>
+            <p>12월 10일 정식 출시된 Claude Duet(150개국 이상, 대기 명단 폐지)의 개념과 요금을 피클·어사이드와 비교합니다.</p>
+          </article></div>
+      </section>
+
+    <footer>
+      <p>수집 창구 <strong>2026-12-08 ~ 2026-12-15</strong> · YouTube 10 · X 8 · Threads 0 · Naver Blog 9 · 총 27건</p>
+      <p>애드 아이티 모닝 브리핑 · <a href="https://vidavida1970.github.io/ai-news-briefing/">아카이브</a></p>
+    </footer>
+  </main>
+</body>
+</html>
