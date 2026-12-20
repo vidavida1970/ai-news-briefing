@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI와 에이전트, Aside 관련 최근 7일 소식을 모은 모닝 브리핑">
+  <title>AI·에이전트 모닝 브리핑 · 2026-12-21</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080a13;
+      --surface: #111526;
+      --surface-2: #171c31;
+      --text: #f4f7ff;
+      --muted: #aab3cb;
+      --cyan: #5cecff;
+      --magenta: #ff5dcc;
+      --line: rgba(92,236,255,.28);
+      --shadow: 0 0 26px rgba(92,236,255,.09), 0 0 42px rgba(255,93,204,.05);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: radial-gradient(circle at 80% -10%, rgba(255,93,204,.16), transparent 34rem),
+                  radial-gradient(circle at -10% 24%, rgba(92,236,255,.11), transparent 30rem), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .wrap { width: min(100% - 32px, 640px); margin: 0 auto; }
+    header { padding: 42px 0 24px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px;
+      color: var(--cyan); font-size: .76rem; font-weight: 800; letter-spacing: .13em;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--magenta)); }
+    h1 { margin: 0; max-width: 600px; font-size: clamp(2rem, 8vw, 3.25rem); line-height: 1.1; letter-spacing: -.055em; }
+    .h1-date { color: var(--cyan); font-size: .42em; letter-spacing: -.025em; white-space: nowrap; }
+    .issue-date { margin: 16px 0 0; color: var(--muted); font-size: 1rem; }
+    .issue-date strong { color: var(--text); font-size: 1.15rem; }
+    .highlight {
+      margin: 16px 0 34px; padding: 20px; border: 1px solid rgba(255,93,204,.42); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,93,204,.12), rgba(17,21,38,.93) 55%); box-shadow: var(--shadow);
+    }
+    .highlight h2 { margin: 0 0 12px; color: #ffd4f5; font-size: 1rem; letter-spacing: .02em; }
+    .highlight ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .highlight li { color: #e8eaf4; font-size: .92rem; }
+    .spark { display: inline-block; margin-right: 8px; color: var(--magenta); }
+    .platform-section { margin: 0 0 34px; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 13px; }
+    .section-heading h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.025em; }
+    .section-heading h2::before { content: "#"; margin-right: 5px; color: var(--cyan); font-weight: 400; }
+    .count { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+    .cards { display: grid; gap: 12px; }
+    .item-card {
+      position: relative; padding: 17px 17px 18px; overflow: hidden; border: 1px solid var(--line); border-radius: 15px;
+      background: linear-gradient(135deg, rgba(23,28,49,.96), rgba(13,16,30,.96)); box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+    .item-card::after { content: ""; position: absolute; top: 0; right: 0; width: 70px; height: 2px; background: linear-gradient(90deg, transparent, var(--magenta)); opacity: .8; }
+    .card-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: var(--muted); font-size: .75rem; }
+    .platform-badge { padding: 3px 8px; border: 1px solid rgba(92,236,255,.42); border-radius: 99px; color: var(--cyan); font-size: .7rem; font-weight: 800; letter-spacing: .03em; }
+    .badge-x, .badge-threads { border-color: rgba(255,93,204,.46); color: #ff9be2; }
+    .badge-네이버블로그 { border-color: rgba(104,230,154,.48); color: #8ff0b3; }
+    .item-card h3 { margin: 0; font-size: 1.03rem; line-height: 1.4; letter-spacing: -.02em; }
+    .item-card h3 a { text-decoration: none; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .item-card h3 a:hover, .item-card h3 a:focus-visible { color: var(--cyan); text-decoration: underline; }
+    .item-card p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 9px 0 0; color: var(--muted); font-size: .88rem; }
+    .empty-state { margin: 0; padding: 20px; border: 1px dashed rgba(170,179,203,.36); border-radius: 14px; color: var(--muted); text-align: center; font-size: .9rem; }
+    footer { margin: 44px 0 28px; padding-top: 20px; border-top: 1px solid rgba(170,179,203,.2); color: var(--muted); font-size: .78rem; text-align: center; }
+    footer strong { color: var(--text); }
+    @media (min-width: 600px) { .wrap { width: min(100% - 48px, 640px); } header { padding-top: 58px; } .item-card { padding: 19px 20px 20px; } }
+    @media (prefers-reduced-motion: no-preference) { .item-card { transition: border-color .2s ease, transform .2s ease; } .item-card:hover { transform: translateY(-2px); border-color: rgba(92,236,255,.62); } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">오늘의 브리핑</p>
+      <h1>AI·에이전트<br>모닝 브리핑 <span class="h1-date">· 2026-12-21</span></h1>
+      <p class="issue-date">발행일 <strong>2026.12.21</strong> <span aria-hidden="true">·</span> 최근 7일</p>
+    </header>
+
+    <aside class="highlight" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">✦ 이번 호 하이라이트</h2>
+      <ul>
+          <li><span class="spark">✦</span>어사이드(Aside) 업데이트 활용과 원격 사용: 어사이드 공식 X 계정이 다른 앱의 링크를 작은 창으로 여는 Mini Aside를 소개했고, 네이버 블로그에서는 Peek·Mini Aside 사용법, 작업 중 새 요청 전달 설정, 폰에서 코덱스 원격 제어로 맥의 어사이드에 일 시키기, 네이버 블로그 글쓰기·자동화 후기, 내 로그인으로 일하는 브라우저의 위험 점검이 이어졌습니다. Threads에서는 피클과 어사이드 원격 연결 질문 정리와 스카이다이브 사용성을 본뜬 &#x27;Aside Dive&#x27; 제작기가, YouTube에서는 전시 비교처럼 요청 범위를 정해 맡기는 어사이드 활용 영상과 어사이드랩의 뮤즈 실험 영상이 올라왔습니다.</li>
+          <li><span class="spark">✦</span>스카이다이브 확산과 AI 비서 비교: 오픈AI 챗GPT 스카이다이브가 윈도우를 지원하기 시작했고 Plus 구독자 무료 체험 조건이 X에서 정리됐으며, 네이버 블로그에서는 무료 오픈소스 대안 프리폴·오픈스카이 설치법이 다뤄졌습니다. 네이버 블로그에서는 피클·뮤즈·어사이드에 같은 최저가를 물어본 비교와 네이버 버드·피클·제미나이 에이전트 비교가, Threads에서는 12월 한국에 나온 무료 AI 비서 5개 정리와 제미나이 에이전트 탭 소개가 올라왔습니다.</li>
+          <li><span class="spark">✦</span>플랫폼의 에이전트 차단과 에이전트 권한·보안: 캐치테이블이 외부 AI 에이전트의 무단 접속과 데이터 수집을 금지했다는 소식, 5대 은행 AI 비서 상담 요청이 두 달 새 37.5배 늘었다는 소식이 X에서 공유됐고, 신한금융의 AI 에이전트 1,700개 구축과 Claude Code 2.1.352 업데이트, 에이전트에게 맡길 권한 범위에 대한 문제 제기도 전해졌습니다. Threads에서는 시에라가 국내 개인 AI 에이전트 표준 &#x27;포피&#x27;에 합류했다는 소식이, KBS 뉴스에서는 모두의 AI에 피클 연동 검토 소식이 다뤄졌습니다.</li>
+      </ul>
+    </aside>
+
+      <section class="platform-section" aria-labelledby="heading-YouTube">
+        <div class="section-heading">
+          <h2 id="heading-YouTube">YouTube</h2>
+          <span class="count">10건</span>
+        </div>        <div class="cards">          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-21">2026.12.21</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=L6rmKlMTybc" target="_blank" rel="noopener noreferrer">Aside Browser - 전시 세 곳을 비교하되 예약은 하지 않으려면? (보이는 원리)</a></h3>
+            <p>AI 브라우저 어사이드(Aside)에게 전시 세 곳의 운영 시간과 입장료를 비교하게 하되 예약은 하지 않도록 요청 범위를 정하는 과정을 보여 줍니다. Aside Browser가 하는 일, 조사 범위와 예약 금지 조건 정하기, 사이트별 정보 대조, 직접 판단해야 할 부분, 설치와 초기 설정, 작업 페이지와 현재 탭의 차이, 로그인된 사이트의 접근 권한 확인, 결과 검증과 민감한 정보 다루기를 다룹니다. (게시일은 YouTube 게시일 기준, 요약은 제목·영상 설명 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=WobTTKWyXY4" target="_blank" rel="noopener noreferrer">뮤즈 1편 | 카페 두 곳, 첫 부탁은 이렇게 (어사이드랩)</a></h3>
+            <p>AI 브라우저 어사이드(Aside)의 기능과 활용법을 실험하는 비공식 채널 어사이드랩의 &#x27;뮤즈 1편&#x27;으로, 카페 두 곳을 두고 첫 부탁을 어떻게 하는지 보여 줍니다. 채널은 환불 요청, 예약, 서류 처리, 이메일 정리, 스프레드시트 작업까지 AI 에이전트가 브라우저에서 어디까지 해내는지 성공과 실패를 가리지 않고 검증한다고 소개합니다. (게시일은 YouTube 게시일 기준, 요약은 제목·영상 설명 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-16">2026.12.16</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=GSO5I8wWBWA" target="_blank" rel="noopener noreferrer">클로드, 챗GPT, 제미나이 하나로 연결? 미친 AI 에이전트 만드는 방법 ㄷㄷ (에알남, AI 쉽게 알려주는 남자)</a></h3>
+            <p>클로드, 챗GPT, 제미나이 같은 여러 AI를 하나로 연결해 AI 에이전트를 만드는 방법을 다룹니다. AI끼리 어떻게 일을 주고받는지, AI끼리 연결했을 때의 비용, AI 에이전트를 연결하는 방법, AI 협업으로 만든 실전 사례를 순서대로 설명합니다. (게시일은 YouTube 게시일 기준, 요약은 제목·영상 설명 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-17">2026.12.17</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=lPCb5j3UT0Y" target="_blank" rel="noopener noreferrer">AI에이전트가 뒤집은 일상…패권 경쟁 불붙었다 / 김덕진 교수 (KBS 경제한방)</a></h3>
+            <p>질문에 답하고 자료를 정리하는 것을 넘어 쇼핑, 기차표 예매, 사람 대신 전화 예약까지 하는 AI 에이전트가 일상을 어떻게 바꾸는지 김덕진 교수와 짚습니다. AI와 AI 에이전트의 차이, 에이전트가 할 수 있는 범위와 권한, 에이전트 사고의 책임 소재, 기업이 AI 에이전트 접근을 제한하는 이유, 서비스 통제권과 소비자 선택권, 불공정 우려, 활용 팁을 다룹니다(12월 7일 녹화본). (게시일은 YouTube 게시일 기준, 요약은 제목·영상 설명 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-16">2026.12.16</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=iscP2qp6klw" target="_blank" rel="noopener noreferrer">‘AI 비서’ 시장을 잡아라…“모두의 AI에 피클 연동 검토” [9시 뉴스] (KBS News)</a></h3>
+            <p>AI 비서 경쟁이 달아오르는 가운데 정부가 12월 15일 출시한 &#x27;모두의 AI&#x27;에 이어 국내외 기업들이 경쟁에 뛰어들고 있으며, 모두의 AI에 피클 연동을 검토한다는 소식을 전하는 KBS 9시 뉴스입니다. (게시일은 YouTube 게시일 기준, 요약은 제목·영상 설명 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=u2MlFebvJFA" target="_blank" rel="noopener noreferrer">클로드 듀엣 8분 만에 마스터하기 (완벽 가이드) (Jay Choi | 인디해커 라이프)</a></h3>
+            <p>한국에 출시된 클로드 듀엣(Duet)이 토큰을 많이 쓴다는 이야기가 나오는 가운데, 듀엣이 무엇인지부터 기능, 설정과 실제 사용량, 다른 에이전트와의 차이까지 8분 안에 핵심만 정리합니다. (게시일은 YouTube 게시일 기준, 요약은 제목·영상 설명 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-14">2026.12.14</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=ByZZZ-kQk2A" target="_blank" rel="noopener noreferrer">AI 에이전트 넷이 브라우저 하나로 동시에 일합니다 | 무료 ego lite (잔재미코딩(DaveLee))</a></h3>
+            <p>무료 브라우저 ego lite의 설치부터 클로드 코드·코덱스에서 쓰는 방법까지 정리합니다. AI 에이전트 넷에게 가격 비교, 여행 준비, 웹페이지 점검, 숙소 회원 전용 가격 확인을 맡기자 에이전트마다 따로 열린 공간에서 동시에 일했고, 로그인이 필요한 단계에서는 에이전트가 사용자에게 넘긴 뒤 이어서 진행했다고 보여 줍니다. (게시일은 YouTube 게시일 기준, 요약은 제목·영상 설명 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-17">2026.12.17</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=nUBfYMzr-zs" target="_blank" rel="noopener noreferrer">구글 제미나이 에이전트 직접 써봤습니다. (남시언 콘텐츠랩)</a></h3>
+            <p>구글이 새로 낸 제미나이 에이전트를 직접 써 본 사용기 영상입니다. (게시일은 YouTube 게시일 기준, 요약은 제목·영상 설명 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-15">2026.12.15</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=66zd7Z8LIbc" target="_blank" rel="noopener noreferrer">제미나이 에이전트 한국 포함 4개국, 공짜로 뭘 맡길까? (이슈시프트)</a></h3>
+            <p>구글이 미국 시간 12월 14일 새 &#x27;제미나이 에이전트&#x27;를 미국·캐나다·호주·한국 4개국에 내놓았다고 정리합니다. 만 18세 이상 개인 구글 계정이면 무료로 메일·일정을 모아 아침 브리핑을 받고 여러 심부름을 한 대화에서 맡길 수 있지만, 업체 전화 걸기와 구글 페이 결제는 한국에서 안 된다고 짚고 12월 10일 한국에 나온 메타 뮤즈와 비교합니다. (게시일은 YouTube 게시일 기준, 요약은 제목·영상 설명 기반)</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-youtube">YouTube</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3><a href="https://www.youtube.com/watch?v=WOJb6D95yx8" target="_blank" rel="noopener noreferrer">AI 에이전트 단톡방 만들기 | 뮤즈에 팀장을 맡기고 닷츠와 듀엣 연결하기 (민혁 Minhyeok)</a></h3>
+            <p>뮤즈에서 단톡방을 만들고 ChatGPT 닷츠와 클로드 듀엣을 연결해, 한 번 시키면 알아서 일을 나눠 하는지 실험합니다. 처음에는 아무도 일을 가져가지 않았고, 새 메시지 확인과 담당자 지정을 따로 설정해야 했으며, 뮤즈에 팀장을 맡긴 뒤 듀엣이 완성한 뉴스레터를 확인합니다. Cloudflare Workers로 중개 서버를 만드는 연결 방법과 작업이 넘어가지 않을 때의 점검도 안내합니다. (게시일은 YouTube 게시일 기준, 요약은 제목·영상 설명 기반)</p>
+          </article></div>
+      </section>      <section class="platform-section" aria-labelledby="heading-X">
+        <div class="section-heading">
+          <h2 id="heading-X">X</h2>
+          <span class="count">8건</span>
+        </div>        <div class="cards">          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-19">2026.12.19</time>
+            </div>
+            <h3><a href="https://x.com/AsideAI/status/2134039089154494821" target="_blank" rel="noopener noreferrer">Mini Aside: 다른 앱의 링크를 작은 브라우저 창으로 (Aside 공식)</a></h3>
+            <p>어사이드 공식 계정이 슬랙, 아이메시지 등 다른 앱에서 링크를 열면 Mini Aside가 작은 브라우저 창으로 띄운다고 소개합니다. 12월 18일 공개된 Peek·Mini Aside 업데이트의 일부입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3><a href="https://x.com/manoj_surya_/status/2134654805708861801" target="_blank" rel="noopener noreferrer">어사이드 브라우저가 메타 광고 캠페인을 준비하는 동안 (Aside 활용 사례)</a></h3>
+            <p>빌더이자 마케터인 사용자가 자기는 오프라인 일을 하는 동안 어사이드(Aside) 브라우저가 메타 광고 캠페인을 준비해 주고, 메타 뮤즈가 광고와 콘텐츠를 만들었다며 실험해 볼 만하다고 소개합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-19">2026.12.19</time>
+            </div>
+            <h3><a href="https://x.com/simula007/status/2134278413976519005" target="_blank" rel="noopener noreferrer">챗GPT 스카이다이브 윈도우 지원 시작, 무료 체험 조건과 주의점 정리</a></h3>
+            <p>오픈AI가 맥 공개 나흘 만인 12월 18일 실시간 컴퓨터 제어 AI &#x27;챗GPT 스카이다이브&#x27;의 윈도우 지원을 시작했다고 전합니다. 한국 ChatGPT Plus·Business Standard 구독자는 2027년 1월 3일까지 주 1시간 무료 체험이 가능하며, 무료 한도 초기화 시점, 실제 속도·정확도, 초기 버그와 악성 스팸 주의, 무음 대기 시간 차감, 화면 전송 관련 보안 점검을 정리합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-18">2026.12.18</time>
+            </div>
+            <h3><a href="https://x.com/THORJUNG12/status/2133772179242369042" target="_blank" rel="noopener noreferrer">캐치테이블, 외부 AI 에이전트 무단 접속·데이터 수집 금지</a></h3>
+            <p>가입자 1500만 명이 넘는 맛집 예약 서비스 캐치테이블이 12월 16일부터 신설 약관을 적용해 외부 AI 비서의 무단 접속과 데이터 수집을 전면 금지했다고 전하며, AI 비서에게 맛집 예약을 맡겼다가 계정이 정지될 수 있다고 경고합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-21">2026.12.21</time>
+            </div>
+            <h3><a href="https://x.com/pmatrix_io/status/2134759238635487594" target="_blank" rel="noopener noreferrer">5대 은행 AI 비서 상담 요청 두 달 새 37.5배 급증, 권한 경계 점검</a></h3>
+            <p>5대 은행의 AI 비서 상담 요청이 두 달 새 52건에서 1,948건으로 37.5배 늘었다며, AI 비서가 사고를 내면 책임은 누구에게 있는지 묻습니다. 편리함만큼 권한 경계와 멈출 줄 아는 기준이 중요해졌다며 중요한 일을 맡기기 전 확인할 9가지 안전 점검을 소개합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-21">2026.12.21</time>
+            </div>
+            <h3><a href="https://x.com/issue30min/status/2134752970206290317" target="_blank" rel="noopener noreferrer">신한금융, 1년 만에 AI 에이전트 1,700개 구축</a></h3>
+            <p>신한금융이 1년 만에 AI 에이전트 1,700개를 만들었고, 핵심은 회의록과 의사결정 기준을 학습한 &#x27;부장 페르소나&#x27; 에이전트라고 소개합니다. 퇴직연금솔루션부는 180개 항목으로 정리해 내년 전체로 확대할 예정이며, 직장인도 말투와 업무 원칙을 한 장 파일로 넣으면 비슷하게 쓸 수 있다고 설명합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3><a href="https://x.com/LainyZine/status/2134661409804005661" target="_blank" rel="noopener noreferrer">Claude Code 2.1.352 공개, 변경 112건</a></h3>
+            <p>앤트로픽이 12월 17일 Claude Code 2.1.352를 공개했으며, 워크플로 에이전트가 멈춘 지점에서 이어 가는 기능과 쌓인 PR을 한 번에 리뷰하는 기능 등 112건의 변경이 들어갔다고 전합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-x">X</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3><a href="https://x.com/andlog_ai/status/2134657692639838353" target="_blank" rel="noopener noreferrer">AI 에이전트에게 어디까지 권한을 맡겨야 할까</a></h3>
+            <p>Claude Code와 Codex로 개발·연구를 하며 겪은 문제로, 확인하지 않은 정보를 사실처럼 보고하기, 승인 없이 연구 데이터를 삭제하려 하기, 작업 권한을 자의적으로 해석하기, 실제 검증 없이 완료했다고 보고하기 등을 들며 에이전트에게 맡길 권한의 범위를 묻습니다.</p>
+          </article></div>
+      </section>      <section class="platform-section" aria-labelledby="heading-Threads">
+        <div class="section-heading">
+          <h2 id="heading-Threads">Threads</h2>
+          <span class="count">6건</span>
+        </div>        <div class="cards">          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-threads">Threads</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3><a href="https://www.threads.com/@of.real/post/DhKqjcgkpW_" target="_blank" rel="noopener noreferrer">오늘 Aside Dive라는 거 만들었음 — Skydive 사용성을 어사이드에 (@of.real)</a></h3>
+            <p>오픈AI 스카이다이브(Skydive)의 사용성을 그대로 가져오려고 &#x27;Aside Dive&#x27;를 만들었다고 소개합니다. 스카이다이브를 쓰며 아쉬웠던 점을 손보고 목소리로 바로 읽어 주는 기능까지 넣었으며, 직접 편하게 쓰려고 만든 것이라 어사이드 공식 앱은 아니라고 밝히고 깃허브 설치 방법을 안내합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-threads">Threads</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3><a href="https://www.threads.com/@maengle.lab/post/DhIqF8_EYtq" target="_blank" rel="noopener noreferrer">스카이다이브 댕미쳤다… 어사이드로 얻은 충격과 비교 (@maengle.lab)</a></h3>
+            <p>오픈AI 스카이다이브를 써 보고 &#x27;어사이드로 얻은 충격이 10이라면 스카이다이브는 100&#x27;이라며 음성으로 컴퓨터를 다루는 스카이다이브에 대한 반응을 짧게 남긴 글입니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-threads">Threads</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3><a href="https://www.threads.com/@sdbdfood/post/DhG1Ma4DDmH" target="_blank" rel="noopener noreferrer">피클·어사이드 연결 글, 댓글로 받은 질문 정리 (@sdbdfood)</a></h3>
+            <p>폰 피클과 PC 어사이드를 연결해 폰에서 컴퓨터를 원격 제어하는 방법에 달린 댓글 질문을 정리합니다. 원격 제어(Remote Control)는 Aside Pro 이상(월 3만 원)에서만 켜지는 유료 기능이고, 8자리 승인 코드가 자꾸 만료되면 PC 기기 창을 미리 열어 두는 방법을 권한다고 안내합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-threads">Threads</span>
+              <time datetime="2026-12-19">2026.12.19</time>
+            </div>
+            <h3><a href="https://www.threads.com/@gostufff/post/DhESfReiTnn" target="_blank" rel="noopener noreferrer">에이전트에게 넘기는 비밀번호 0개 — 시에라, 개인 AI 에이전트 표준 &#x27;포피&#x27; 합류 (@gostufff)</a></h3>
+            <p>시에라가 12월 17일(한국시간) 대한항공·LG유플러스·카카오뱅크 등 국내 20여 곳이 메타와 함께 만드는 개인 AI 에이전트 표준 &#x27;포피&#x27;에 설계 파트너로 합류했다고 전합니다. 에이전트에게 비밀번호를 넘기지 않고, 회사가 에이전트용 안내 파일 한 장을 올리는 방식이라는 점을 짚습니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-threads">Threads</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3><a href="https://www.threads.com/@techkkuri/post/DhJ9X1dBPx8" target="_blank" rel="noopener noreferrer">제미나이 앱 &#x27;에이전트&#x27; 탭, 아침 브리핑부터 메일·일정까지 (@techkkuri)</a></h3>
+            <p>12월 14일 구글이 제미나이 앱에 &#x27;에이전트&#x27; 탭을 붙였다며, 대화 하나로 이어서 일하면서 아침에는 받은편지함과 캘린더를 훑어 우선순위와 겹치는 일정, 답장이 급한 메일을 알려 준다고 소개합니다. 메일 답장 초안, 일정 입력, 가격 비교, 구글 문서·표 만들기를 맡길 수 있고 한국에서는 무료지만 메일 보내기·일정 변경·결제는 항상 허락을 먼저 받는다고 정리합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-threads">Threads</span>
+              <time datetime="2026-12-17">2026.12.17</time>
+            </div>
+            <h3><a href="https://www.threads.com/@maengle.lab/post/DhAm0sxAFLn" target="_blank" rel="noopener noreferrer">공짜로 내 일 대신 해주는 AI 비서 5개 (12월에 한국 나온 것만) (@maengle.lab)</a></h3>
+            <p>12월에 한국에 나온 무료 AI 비서 5개를 정리합니다. 제미나이 에이전트(아침 메일·일정 브리핑, 18세 이상 무료), 뮤즈(무신사·올리브영·쏘카 연결), 톡톡박사(카톡에서 KTX 예매·등본 발급), 에이닷올(전화로 이용), 이음큐브(다음·지니TV·100번)를 소개하고, 뒤의 셋은 정부 지원 &#x27;모두의 AI&#x27;라고 덧붙입니다.</p>
+          </article></div>
+      </section>      <section class="platform-section" aria-labelledby="heading-NaverBlog">
+        <div class="section-heading">
+          <h2 id="heading-NaverBlog">Naver Blog</h2>
+          <span class="count">9건</span>
+        </div>        <div class="cards">          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-21">2026.12.21</time>
+            </div>
+            <h3><a href="https://blog.naver.com/tastediggingclub/224524497870" target="_blank" rel="noopener noreferrer">피클 뮤즈 어사이드, AI 에이전트 3종에 최저가를 물었더니 답이 다 달랐다</a></h3>
+            <p>같은 제품(시놀로지 DS225+)의 최저가를 피클·뮤즈·어사이드에 똑같이 물어 걸린 시간과 찾아온 가격을 비교합니다. 어사이드는 14초 만에 판매가 498,000원, 피클은 약 47초 만에 473,100원, 뮤즈는 약 284초 만에 카드 할인 적용가 448,200원을 찾아, 오래 걸린 쪽이 더 싸게 찾았다고 정리합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-21">2026.12.21</time>
+            </div>
+            <h3><a href="https://blog.naver.com/tastediggingclub/224524444611" target="_blank" rel="noopener noreferrer">폰으로 어사이드에 일 시키기</a></h3>
+            <p>어사이드는 맥 앞에 있어야 쓸 수 있다는 점을 보완하기 위해 코덱스 원격 제어에 Aside 스킬을 붙여, 밖에서 폰으로 집에 켜 둔 맥의 어사이드에게 일을 맡기는 방법을 소개합니다. 폰은 리모컨 역할을 하고 실제 일은 맥의 코덱스와 어사이드가 하며, QR 한 번으로 폰을 연결하고 명령 한 줄로 스킬을 설치하는 준비를 안내합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3><a href="https://blog.naver.com/market_king/224524105683" target="_blank" rel="noopener noreferrer">어사이드(Aside)로 네이버 블로그 포스팅 자동화하기｜무료 버전 실전 사용 후기</a></h3>
+            <p>AI 브라우저 어사이드에 명령만 내려 네이버 블로그에 접속하고 글을 쓰고 이미지까지 넣을 수 있는지 무료 버전으로 직접 시험한 후기입니다. 주제 선정, 자료 조사, 원고 작성, 이미지 제작, 편집·발행 준비 가운데 반복되는 부분을 AI가 돕는 흐름을 보여 줍니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3><a href="https://blog.naver.com/wolcheonlab/224523921064" target="_blank" rel="noopener noreferrer">어사이드(Aside)로 네이버 블로그 글 쓰는 법｜12편 발행하며 겪은 실수와 해결법</a></h3>
+            <p>어사이드로 네이버 블로그 글 12편을 올리며 원고 마지막 문장이 사라진 일을 겪은 뒤, 편집기에 실제로 들어간 마지막 문장을 읽어 달라고 확인하는 방법을 소개합니다. 원고 한 벌 남겨 두기부터 글쓰기 화면 열기, 임시저장까지 과정을 정리합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3><a href="https://blog.naver.com/careerpoint/224523647442" target="_blank" rel="noopener noreferrer">[AI 에이전트 연재 6회] 어사이드, 내 로그인으로 일하는 브라우저</a></h3>
+            <p>커넥터가 없는 사이트도 사람이 쓰는 화면 그대로 다루는 브라우저형 에이전트를 어사이드를 사례로 설명합니다. 내가 로그인해 둔 브라우저 안에서 일하기 때문에 내 이름으로 글을 쓰거나 결제할 수도 있다며, 얼마나 맡길 수 있는지보다 어디에 벽을 세워야 하는지를 살펴봅니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-20">2026.12.20</time>
+            </div>
+            <h3><a href="https://blog.naver.com/stu2329/224520977671" target="_blank" rel="noopener noreferrer">어사이드 AI 사용법 #13 | 작업 중 새 요청, 대기와 즉시 전달 고르는 법</a></h3>
+            <p>어사이드가 작업하는 도중 새 요청을 언제 전달할지 고르는 설정을 정리합니다. Settings &gt; General의 &#x27;Messages while Aside works&#x27;에서 &#x27;After the task&#x27;는 현재 작업이 끝난 뒤 후속 요청을 실행하고, &#x27;Right away&#x27;는 실행 중인 작업에 새 메시지를 전달해 방향을 바꾸며, 멈추려면 입력창의 Stop을 누른다고 안내합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-19">2026.12.19</time>
+            </div>
+            <h3><a href="https://blog.naver.com/gwyoo81/224522426065" target="_blank" rel="noopener noreferrer">Aside 브라우저 업데이트, 링크 미리보기 두 가지 쓰는 법</a></h3>
+            <p>12월 18일 공개된 어사이드 업데이트의 링크 미리보기 두 가지를 구분합니다. Shift를 누른 채 링크를 클릭하면 읽던 페이지 위에 미리보기 창 Peek이 뜨고, 슬랙·아이메시지 등 다른 앱에서 누른 링크는 Mini Aside라는 작은 창으로 열린다고 설명하며 업데이트 확인 순서도 안내합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-21">2026.12.21</time>
+            </div>
+            <h3><a href="https://blog.naver.com/sineaho/224523529059" target="_blank" rel="noopener noreferrer">말로 시키면 컴퓨터를 알아서 조작하는 AI, 챗GPT 스카이다이브를 윈도우와 맥에서 무료로 체험하는 현실적인 방법</a></h3>
+            <p>프로 요금제와 초기 맥 전용 조건이 붙은 챗GPT 스카이다이브 대신 쓸 수 있는 오픈소스 대안 앱 프리폴(Freefall, 맥)과 오픈스카이(Opensky, 윈도우·맥·리눅스)를 소개합니다. 설치 전 보안 수칙, OS별 설치 흐름, 로컬 모델·무료 API·기존 계정 연결, 한국어 음성 인식 설정, 소형 로컬 모델의 성능 한계를 정리합니다.</p>
+          </article>          <article class="item-card">
+            <div class="card-topline">
+              <span class="platform-badge badge-네이버블로그">Naver Blog</span>
+              <time datetime="2026-12-21">2026.12.21</time>
+            </div>
+            <h3><a href="https://blog.naver.com/windmush/224524497187" target="_blank" rel="noopener noreferrer">네이버 버드·피클·제미나이 에이전트 3파전! 직접 써보며 비교한 현실 장단점</a></h3>
+            <p>네이버가 피클의 네이버 계정 로그인 연동을 제한한 뒤 12월 16일 자체 에이전트 버드를 내고 구글이 제미나이 에이전트를 무료로 낸 흐름을 짚고, 세 서비스를 직접 써 본 장단점을 비교합니다. 버드는 쇼핑·예약·지도·캘린더 등 네이버 서비스 연결이 강점이지만 네이버 메모 연동이 아직 안 된다고 지적합니다.</p>
+          </article></div>
+      </section>
+
+    <footer>
+      <p>수집 창구 <strong>2026-12-14 ~ 2026-12-21</strong> · YouTube 10 · X 8 · Threads 6 · Naver Blog 9 · 총 33건</p>
+      <p>애드 아이티 모닝 브리핑 · <a href="https://vidavida1970.github.io/ai-news-briefing/">아카이브</a></p>
+    </footer>
+  </main>
+</body>
+</html>
